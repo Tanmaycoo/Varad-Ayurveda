@@ -1,0 +1,432 @@
+Category,Material Code,Material Description (English),Material Description (Hindi),Pack Size,Unit,Dosage Form,MRP (INR),PTR (INR)
+ARK,FA141250,Saunf Ka Ark 250ml,सौंफ का अर्क 250 मि. ली.,250,ml,Liquid,110,91.7
+ASAV ARISHTA,FA161225,Abhyarishta 225ml,अभयारिष्ट 225 मि. ली.,225,ml,Liquid,132,110.3
+ASAV ARISHTA,FA161440K,Abhyarishta 440ml - Kerala,अभयारिष्ट 440 मि. ली. - केरल,440,ml,Liquid,95,77.9
+ASAV ARISHTA,FA161450,Abhyarishta 450ml,अभयारिष्ट 450 मि. ली.,450,ml,Liquid,220,183.3
+ASAV ARISHTA,FA161680,Abhyarishta 680ml,अभयारिष्ट 680 मि. ली.,680,ml,Liquid,285,237.5
+ASAV ARISHTA,FA163225,Amritarishta 225ml,अमृतारिष्ट 225 मि. ली.,225,ml,Liquid,135,112.5
+ASAV ARISHTA,FA163440K,Amritarishta 440ml - Kerala,अमृतारिष्ट 440 मि. ली. - केरल,440,ml,Liquid,95,77.9
+ASAV ARISHTA,FA163450,Amritarishta 450ml,अमृतारिष्ट 450 मि. ली.,450,ml,Liquid,230,191.7
+ASAV ARISHTA,FA163680,Amritarishta 680ml,अमृतारिष्ट 680 मि. ली.,680,ml,Liquid,270,225
+ASAV ARISHTA,FA165225,Arvindasava 225ml,अरविन्दासव 225 मि. ली.,225,ml,Liquid,170,141.7
+ASAV ARISHTA,FA169225,Ashokarishta 225ml,अशोकारिष्ट 225 मि. ली.,225,ml,Liquid,105,87.5
+ASAV ARISHTA,FA169440K,Ashokarishta 440ml - Kerala,अशोकारिष्ट 440 मि. ली. - केरल,440,ml,Liquid,95,77.9
+ASAV ARISHTA,FA169450,Ashokarishta 450ml,अशोकारिष्ट 450 मि. ली.,450,ml,Liquid,185,154.2
+ASAV ARISHTA,FA169450P,Ashokarishta 450ml (PET Bottle),अशोकारिष्ट 450 मि. ली. (पी.ई.टी. बोतल),450,ml,Liquid,185,154.2
+ASAV ARISHTA,FA16945S,Ashokarishta 450ml (South),अशोकारिष्ट 450 मि. ली. (दक्षिण),450,ml,Liquid,180,150
+ASAV ARISHTA,FA169680,Ashokarishta 680ml,अशोकारिष्ट 680 मि. ली.,680,ml,Liquid,225,187.5
+ASAV ARISHTA,FA169680P,Ashokarishta 680ml (PET Bottle),अशोकारिष्ट 680 मि. ली. (पी.ई.टी. बोतल),680,ml,Liquid,225,187.5
+ASAV ARISHTA,FA172225,Ashwagandharishta 225ml,अश्वगंधारिष्ट 225 मि. ली.,225,ml,Liquid,175,145.8
+ASAV ARISHTA,FA172440K,Ashwagandharishta 440ml Kerala,अश्वगंधारिष्ट 440 मि. ली.- केरल,440,ml,Liquid,150,123
+ASAV ARISHTA,FA172450,Ashwagandharishta 450ml,अश्वगंधारिष्ट 450 मि. ली.,450,ml,Liquid,315,262.5
+ASAV ARISHTA,FA17245S,Ashwagandharishta 450ml (South),अश्वगंधारिष्ट 450 मि. ली. (दक्षिण),450,ml,Liquid,310,258.1
+ASAV ARISHTA,FA172680,Ashwagandharishta 680ml,अश्वगंधारिष्ट 680 मि. ली.,680,ml,Liquid,400,333.3
+ASAV ARISHTA,FA175450,Babbularishta 450ml,बब्बूलारिष्ट 450 मि. ली.,450,ml,Liquid,215,179.4
+ASAV ARISHTA,FA176450,Balarishta 450ml,बलारिष्ट 450 मि. ली.,450,ml,Liquid,235,195.8
+ASAV ARISHTA,FA17645S,Balarishta 450ml (South),बलारिष्ट 450 मि. ली. (दक्षिण),450,ml,Liquid,225,187.5
+ASAV ARISHTA,FA177450,Bhringarajasava 450ml,भृङ्गराजासव 450 मि. ली.,450,ml,Liquid,235,195.8
+ASAV ARISHTA,FA178225,Chandanasava 225ml,चन्दनासव 225 मि. ली.,225,ml,Liquid,125,104.2
+ASAV ARISHTA,FA178450,Chandanasava 450ml,चन्दनासव 450 मि. ली.,450,ml,Liquid,235,195.8
+ASAV ARISHTA,FA178680,Chandanasava 680ml,चन्दनासव 680 मि. ली.,680,ml,Liquid,300,250
+ASAV ARISHTA,FA618450,Chavikasava 450ml,चविकासव 450 मि. ली.,450,ml,Liquid,135,112.5
+ASAV ARISHTA,FA190450,Dashmoola Jirakam 450ml,दशमूल जीरकम् 450 मि. ली.,450,ml,Liquid,165,137.5
+ASAV ARISHTA,FA181225,Dashmularishta 225ml,दशमूलारिष्ट 225 मि. ली.,225,ml,Liquid,130,108.3
+ASAV ARISHTA,FA181440K,Dashmularishta 440ml Kerala,दशमूलारिष्ट 440 मि. ली. - केरल,440,ml,Liquid,125,102.5
+ASAV ARISHTA,FA181450,Dashmularishta 450ml,दशमूलारिष्ट 450 मि. ली.,450,ml,Liquid,225,187.5
+ASAV ARISHTA,FA181450P,Dashmularishta 450ml (PET Bottle),दशमूलारिष्ट 450 मि. ली. (पी.ई.टी. बोतल),450,ml,Liquid,225,187.5
+ASAV ARISHTA,FA181455,Dashmularishta 455ml,दशमूलारिष्ट 455 मि. ली.,455,ml,Liquid,225,187.5
+ASAV ARISHTA,FA181680,Dashmularishta 680ml,दशमूलारिष्ट 680 मि. ली.,680,ml,Liquid,280,233.3
+ASAV ARISHTA,FA181680P,Dashmularishta 680ml (PET Bottle),दशमूलारिष्ट 680 मि. ली. (पी.ई.टी. बोतल),680,ml,Liquid,280,233.3
+ASAV ARISHTA,FA187440K,Draksharishta 440ml - Kerala,द्राक्षारिष्ट 440 मि. ली. - केरल,440,ml,Liquid,135,110.7
+ASAV ARISHTA,FA187450,Draksharishta 450ml,द्राक्षारिष्ट 450 मि. ली.,450,ml,Liquid,255,212.5
+ASAV ARISHTA,FA187680,Draksharishta 680ml,द्राक्षारिष्ट 680 मि. ली.,680,ml,Liquid,315,262.5
+ASAV ARISHTA,FA18768K,Draksharishta 680ml - Kerala,द्राक्षारिष्ट 680 मि. ली. - केरल,680,ml,Liquid,175,145.8
+ASAV ARISHTA,FA184225,Drakshasava 225ml,द्राक्षासव 225 मि. ली.,225,ml,Liquid,155,129.5
+ASAV ARISHTA,FA184450,Drakshasava 450ml,द्राक्षासव 450 मि. ली.,450,ml,Liquid,260,216.7
+ASAV ARISHTA,FA184680,Drakshasava 680ml,द्राक्षासव 680 मि. ली.,680,ml,Liquid,320,266.9
+ASAV ARISHTA,FA199450,Hridayasava 450ml,हृदयासव 450 मि. ली.,450,ml,Liquid,335,279.2
+ASAV ARISHTA,FA189440K,Jirkadyarishta 440ml - Kerala,जीरकाद्यरिष्ट 440 मि. ली. - केरल,440,ml,Liquid,145,118.9
+ASAV ARISHTA,FA189450,Jirkadyarishta 450ml,जीरकाद्यरिष्ट 450 मि. ली.,450,ml,Liquid,305,254.2
+ASAV ARISHTA,FA18945S,Jirkadyarishta 450ml (South),जीरकाद्यरिष्ट 450 मि. ली. (दक्षिण),450,ml,Liquid,295,245.8
+ASAV ARISHTA,FA191450,Kanakasava 450ml,कनकासव 450 मि. ली.,450,ml,Liquid,210,175
+ASAV ARISHTA,FA191680,Kanakasava 680ml,कनकासव 680 मि. ली.,680,ml,Liquid,220,183.3
+ASAV ARISHTA,FA193225,Khadirarishta 225ml,खदिरारिष्ट 225 मि. ली.,225,ml,Liquid,140,116.7
+ASAV ARISHTA,FA193450,Khadirarishta 450ml,खदिरारिष्ट 450 मि. ली.,450,ml,Liquid,225,187.5
+ASAV ARISHTA,FA193680,Khadirarishta 680ml,खदिरारिष्ट 680 मि. ली.,680,ml,Liquid,275,229.2
+ASAV ARISHTA,FA195225,Kumaryasava 225ml,कुमार्यासव 225 मि. ली.,225,ml,Liquid,145,120.8
+ASAV ARISHTA,FA195450,Kumaryasava 450ml,कुमार्यासव 450 मि. ली.,450,ml,Liquid,225,187.5
+ASAV ARISHTA,FA195680,Kumaryasava 680ml,कुमार्यासव 680 मि. ली.,680,ml,Liquid,270,225
+ASAV ARISHTA,FA196225,Kumaryasava No.3 225ml,कुमार्यासव नं 3 225 मि. ली.,225,ml,Liquid,150,125
+ASAV ARISHTA,FA198450,Kutajarishta 450ml,कुटजारिष्ट 450 मि. ली.,450,ml,Liquid,220,183.3
+ASAV ARISHTA,FA198680,Kutajarishta 680ml,कुटजारिष्ट 680 मि. ली.,680,ml,Liquid,285,237.5
+ASAV ARISHTA,FA200225,Lauhasava 225ml,लोहासव 225 मि. ली.,225,ml,Liquid,120,100
+ASAV ARISHTA,FA200450,Lauhasava 450ml,लोहासव 450 मि. ली.,450,ml,Liquid,215,179.4
+ASAV ARISHTA,FA200680,Lauhasava 680ml,लोहासव 680 मि. ली.,680,ml,Liquid,270,225
+ASAV ARISHTA,FA203450,Madhwasava (Lodhrasava) 450ml,मध्वासव (लोध्रासव) 450 मि. ली.,450,ml,Liquid,255,212.5
+ASAV ARISHTA,FA205450,Mahamanjisthadyarishta 450ml,महामज्जिष्ठाद्यरिष्ट 450 मि. ली.,450,ml,Liquid,180,150
+ASAV ARISHTA,FA207450,Mustakarishta 450ml,मुस्तकारिष्ट 450 मि. ली.,450,ml,Liquid,210,175
+ASAV ARISHTA,FA167225,Parthadyarishta (Arjunarishta) 225ml,पार्थाद्यरिष्ट (अर्जुनारिष्ट) 225 मि. ली.,225,ml,Liquid,135,112.5
+ASAV ARISHTA,FA167450,Parthadyarishta (Arjunarishta) 450ml,पार्थाद्यरिष्ट (अर्जुनारिष्ट) 450 मि. ली.,450,ml,Liquid,230,191.7
+ASAV ARISHTA,FA167680,Parthadyarishta (Arjunarishta) 680ml,पार्थाद्यरिष्ट (अर्जुनारिष्ट) 680 मि. ली.,680,ml,Liquid,290,241.7
+ASAV ARISHTA,FA208450,Patrangasava 450ml,पत्राङ्गासव 450 मि. ली.,450,ml,Liquid,268,223.3
+ASAV ARISHTA,FA185450,Pippalayasava 450ml,पिप्पल्यासव 450 मि. ली.,450,ml,Liquid,235,195.8
+ASAV ARISHTA,FA210225,Punarnavadyarishta 225ml,पुनर्नवाद्यारिष्ट 225 मि. ली.,225,ml,Liquid,130,108.3
+ASAV ARISHTA,FA210450,Punarnavadyarishta 450ml,पुनर्नवाद्यारिष्ट 450 मि. ली.,450,ml,Liquid,235,195.8
+ASAV ARISHTA,FA210680,Punarnavadyarishta 680ml,पुनर्नवाद्यारिष्ट 680 मि. ली.,680,ml,Liquid,290,241.7
+ASAV ARISHTA,FA224250,Restora 250ml,रेस्टोरा 250 मि. ली.,250,ml,Liquid,205,178
+ASAV ARISHTA,FA224450,Restora 450ml,रेस्टोरा 450 मि. ली.,450,ml,Liquid,335,291.3
+ASAV ARISHTA,FA215225,Restora Gold 225ml,रेस्टोरा गोल्ड 225 मि. ली.,225,ml,Liquid,185,154.2
+ASAV ARISHTA,FA215450,Restora Gold 450ml,रेस्टोरा गोल्ड 450 मि. ली.,450,ml,Liquid,350,291.7
+ASAV ARISHTA,FA228450,Restora Gold 450ml Sugar Free,रेस्टोरा गोल्ड 450 मि. ली. शुगर फ्री,450,ml,Liquid,380,316.7
+ASAV ARISHTA,FA212450,Rohitakarishta 450ml,रोहितकारिष्ट 450 मि. ली.,450,ml,Liquid,220,183.3
+ASAV ARISHTA,FA221225,Saraswatarishta 225ml,सारस्वतारिष्ट 225 मि. ली.,225,ml,Liquid,130,108.3
+ASAV ARISHTA,FA221450,Saraswatarishta 450ml,सारस्वतारिष्ट 450 मि. ली.,450,ml,Liquid,285,237.5
+ASAV ARISHTA,FA214450,Sarivadyasava 450ml,सारिवाद्यासव 450 मि. ली.,450,ml,Liquid,220,183.3
+ASAV ARISHTA,FA216450,Ushirasava 450ml,उशीरासव 450 मि. ली.,450,ml,Liquid,255,212.5
+ASAV ARISHTA,FA218450,Vasasava 450ml,वासासव 450 मि. ली.,450,ml,Liquid,150,125
+ASAV ARISHTA,FA220450,Vidangarishta 450ml,विडङ्गारिष्ट 450 मि. ली.,450,ml,Liquid,205,170.6
+AVALEHA PAK,FA251100,Agastya Haritakyavaleha 100g,अगस्त्य हरीतक्यावलेह 100 ग्राम,100,g,Semi-solid (Paste),175,145.8
+AVALEHA PAK,FA251250,Agastya Haritakyavaleha 250g,अगस्त्य हरीतक्यावलेह 250 ग्राम,250,g,Semi-solid (Paste),352,293.3
+AVALEHA PAK,FA264225,Ashwagandhadi Lehya 225g,अश्वगंधादि लेह्य 225 ग्राम,225,g,Semi-solid (Paste),325,270.8
+AVALEHA PAK,FA264400,Ashwagandhadi Lehya 400g,अश्वगंधादि लेह्य 400 ग्राम,400,g,Semi-solid (Paste),535,445.8
+AVALEHA PAK,FA258250,Bilvadi Lehya 250g,बिल्वादी लेह्य 250 ग्राम,250,g,Semi-solid (Paste),205,170.8
+AVALEHA PAK,FA265250,Brahma Rasayan (Nagkeshar) 250g,ब्रह्म रसायन (नागकेशर) 250 ग्राम,250,g,Semi-solid (Paste),230,191.7
+AVALEHA PAK,FA265500,Brahma Rasayan (Nagkeshar) 500g,ब्रह्म रसायन (नागकेशर) 500 ग्राम,500,g,Semi-solid (Paste),440,366.7
+AVALEHA PAK,FA250100,Chitrak Haritaki 100g,चित्रक हरीतकी 100 ग्राम,100,g,Semi-solid (Paste),200,166.7
+AVALEHA PAK,FA250250,Chitrak Haritaki 250g,चित्रक हरीतकी 250 ग्राम,250,g,Semi-solid (Paste),420,350
+AVALEHA PAK,FA261250,Drakshavaleha (Saffron) 250g,द्राक्षावलेह (केसर) 250 ग्राम,250,g,Semi-solid (Paste),290,241.7
+AVALEHA PAK,FA261500,Drakshavaleha (Saffron) 500g,द्राक्षावलेह (केसर) 500 ग्राम,500,g,Semi-solid (Paste),515,429.2
+AVALEHA PAK,FA263100,Haridra khand (Vrihat) 100g,हरिद्राखण्ड (वृहत) 100 ग्राम,100,g,Semi-solid (Paste),215,179.2
+AVALEHA PAK,FA256100,Kantkaryavaleha 100g,कंटकार्यवलेह 100 ग्राम,100,g,Semi-solid (Paste),155,129.2
+AVALEHA PAK,FA256250,Kantkaryavaleha 250g,कंटकार्यवलेह 250 ग्राम,250,g,Semi-solid (Paste),340,283.3
+AVALEHA PAK,FA252125,Laghu Musali Pak 125g,लघु मुसली पाक 125 ग्राम,125,g,Semi-solid (Paste),310,258.3
+AVALEHA PAK,FA352125,Laghu Supari Pak 125g,लघु सुपारी पाक 125 ग्राम,125,g,Semi-solid (Paste),170,141.7
+AVALEHA PAK,FA352250,Laghu Supari Pak 250g,लघु सुपारी पाक 250 ग्राम,250,g,Semi-solid (Paste),285,237.5
+AVALEHA PAK,FA352500,Laghu Supari Pak 500g,लघु सुपारी पाक 500 ग्राम,500,g,Semi-solid (Paste),510,425
+AVALEHA PAK,FA259100,Vasavaleha 100g,वासावलेह 100 ग्राम,100,g,Semi-solid (Paste),125,104.2
+AVALEHA PAK,FA259250,Vasavaleha 250g,वासावलेह 250 ग्राम,250,g,Semi-solid (Paste),235,195.8
+BRANDED ETHICAL,FA068100,Ablari 100ml,अबलारी 100 मि. ली.,100,ml,Liquid,130,108.3
+BRANDED ETHICAL,FA068200,Ablari 200ml,अबलारी 200 मि. ली.,200,ml,Liquid,225,187.5
+BRANDED ETHICAL,FA080170,Active Antacid 170ml,एक्टिव एंटासिड 170 मि. ली.,170,ml,Liquid,160,133.3
+BRANDED ETHICAL,FA053200,Broncorid 200ml,ब्रोंकोरिड 200 मि. ली.,200,ml,Liquid,190,158.3
+BRANDED ETHICAL,FA746030,Camne Vid 30 Tabs,कामनी विद 30 टैब्स,30,tabs,Tablet,770,641.7
+BRANDED ETHICAL,FA561100,Dabur Madhu Rakshak 100g,डाबर मधु रक्षक 100 ग्राम,100,g,Powder / Solid,240,200
+BRANDED ETHICAL,FA561250,Dabur Madhu Rakshak 250g,डाबर मधु रक्षक 250 ग्राम,250,g,Powder / Solid,490,408.3
+BRANDED ETHICAL,FA150060,Dabur Glycodab 60Tabs,डाबर ग्लाइकोडेब 60 टैब्स,60,tabs,Tablet,400,333.3
+BRANDED ETHICAL,FA319060,Gastrina 60Tabs,गैस्ट्रिना 60 टैब्स,60,tabs,Tablet,110,91.7
+BRANDED ETHICAL,FA901200,Hepano Syrup 200ml,हेपानो सिरप 200 मि. ली.,200,ml,Syrup,180,150
+BRANDED ETHICAL,FA903060,Hepano 60Tabs,हेपानो 60 टैब्स,60,tabs,Tablet,180,150
+BRANDED ETHICAL,FA905200,Imudab Syrup 200ml,इमुदाब सिरप 200 मि. ली.,200,ml,Syrup,170,141.7
+BRANDED ETHICAL,FA024030T,Juritap 30ml (New),जूड़ीताप 30 मि. ली. (नया),30,ml,Liquid,70,58.3
+BRANDED ETHICAL,FA59901001,Kamvallabh Gold 10+2 Caps CP,कामवल्लभ गोल्ड 10+2 कैप्स सीपी,2,caps,Capsule,500,416.7
+BRANDED ETHICAL,FA054010,Lipistat 10caps,लिपिस्टेट 10 कैप्स,10,caps,Capsule,110,91.7
+BRANDED ETHICAL,FA049200,Laxirid Syrup 200ml,लैक्सिरिड सिरप 200 मि. ली.,200,ml,Syrup,190,162.5
+BRANDED ETHICAL,FA051060,Laxirid 60Tabs,लैक्सिरिड 60 टैब्स,60,tabs,Tablet,215,179.2
+BRANDED ETHICAL,FA173200,Mensta Syrup 200ml,मेंस्टा सिरप 200 मि. ली.,200,ml,Syrup,175,145.8
+BRANDED ETHICAL,FA173400,Mensta Syrup 400ml,मेंस्टा सिरप 400 मि. ली.,400,ml,Syrup,265,220.8
+BRANDED ETHICAL,FA174030,Mensta 30Tabs,मेंस्टा 30 टैब्स,30,tabs,Tablet,185,154.2
+BRANDED ETHICAL,FA045010MT,New Ring Ring 10g,नई रिंग रिंग 10 ग्राम,10,g,Powder / Solid,33,27.5
+BRANDED ETHICAL,FA555100,Nature Care (Plain) 100g,नेचर केयर (प्लेन) 100 ग्राम,100,g,Powder / Solid,150,125
+BRANDED ETHICAL,FA555375,Nature Care (Plain) 375g,नेचर केयर (प्लेन) 375 ग्राम,375,g,Powder / Solid,495,412.5
+BRANDED ETHICAL,FA556100,Nature Care Double Action 100g,नेचर केयर डबल एक्शन 100 ग्राम,100,g,Powder / Solid,210,175
+BRANDED ETHICAL,FA83206001,Pilochek 60Tabs,पाइलोचैक 60 टैब्स,60,tabs,Tablet,170,141.7
+BRANDED ETHICAL,FA833030,Pilochek Gel 30g,पाइलोचैक जेल 30 ग्राम,30,g,Gel,100,83.3
+BRANDED ETHICAL,FA836030,Rheumatil Gel 30g,रूमाटिल जेल 30 ग्राम,30,g,Gel,130,108.3
+BRANDED ETHICAL,FA839040T,Rheumatil Gel Spray 40g,रूमाटिल जेल स्प्रे 40 ग्राम,40,g,Gel,170,141.7
+BRANDED ETHICAL,FA837050,Rheumatil Oil 50ml,रूमाटिल तैल 50 मि. ली.,50,ml,Oil,165,137.5
+BRANDED ETHICAL,FA837100,Rheumatil Oil 100ml,रूमाटिल तैल 100 मि. ली.,100,ml,Oil,280,233.3
+BRANDED ETHICAL,FA838090,Rheumatil 90Tabs,रूमाटिल 90 टैब्स,90,tabs,Tablet,370,308.3
+BRANDED ETHICAL,FA048010T,Sarbyna Strong Double Action 10Tabs,सरबीना स्ट्रॉन्ग डबल एक्शन 10 टैब्स,10,tabs,Tablet,20,16.7
+BRANDED ETHICAL,FA15501001,Stresscom 10 Caps x 12 Strips,स्ट्रेसकॉम 10 कैप्स x 12 स्ट्रिप्स,10,caps,Capsule,90,75
+BRANDED ETHICAL,FA300060,Stondab 60Tabs,स्टोनडैब 60 टैब्स,60,tabs,Tablet,185,154.2
+BRANDED ETHICAL,FA301200,Stondab Syrup 200ml,स्टोनडैब सिरप 200 मि. ली.,200,ml,Syrup,195,162.5
+BRANDED ETHICAL,FA90940001,Shwaasamrit 400g - SBD,श्वासामृत 400 ग्राम - एसबीडी,400,g,Powder / Solid,470,391.7
+BRANDED ETHICAL,FA446010,Swarna Guggulu 10tab,स्वर्ण गुग्गुलु 10 टैब्स,10,tabs,Tablet,765,637.5
+BRANDED ETHICAL,FA446030,Swarna Guggulu - 30Tabs,स्वर्ण गुग्गुलु 30 टैब्स,30,tabs,Tablet,2060,1716.7
+BRANDED ETHICAL,FA320100,Trifgol (Granules)100g,त्रिफगोल (दानेदार) 100 ग्राम,100,g,Granules,205,170.8
+BHASMA,FA351005,Abhrak Bhasma 5g,अभ्रक भस्म 5 ग्राम,5,g,Powder (Processed Mineral),85,70.8
+BHASMA,FA351005N,Abhrak Bhasma 5g (N),अभ्रक भस्म 5 ग्राम (एन),5,g,Powder (Processed Mineral),95,79.2
+BHASMA,FA351010,Abhrak Bhasma 10g,अभ्रक भस्म 10 ग्राम,10,g,Powder (Processed Mineral),160,133.3
+BHASMA,FA351010N,Abhrak Bhasma 10g (N),अभ्रक भस्म 10 ग्राम (एन),10,g,Powder (Processed Mineral),160,133.3
+BHASMA,FA353002,Abhrak Bhasma (100 times) 2.5g,अभ्रक भस्म (शतपुटी) 2.5 ग्राम,2.5,g,Powder (Processed Mineral),240,200
+BHASMA,FA356005,Banga Bhasma (Haritalen) 5g,बंग भस्म (हरितालेन) 5 ग्राम,5,g,Powder (Processed Mineral),120,100
+BHASMA,FA012100,Heerak Bhasma 100 mg,हीरक भस्म 100 मिग्रा,100,mg,Powder (Processed Mineral),1460,1216.7
+BHASMA,FA362005,Harital (Godanti) Bhasma 5g,हरिताल (गोदंती) भस्म 5 ग्राम,5,g,Powder (Processed Mineral),75,62.5
+BHASMA,FA362010,Harital (Godanti) Bhasma 10g,हरिताल (गोदंती) भस्म 10 ग्राम,10,g,Powder (Processed Mineral),110,91.7
+BHASMA,FA366005,Lauh Bhasma (Hingulyog) 5g,लौह भस्म (हिंगुलयोग) 5 ग्राम,5,g,Powder (Processed Mineral),75,62.5
+BHASMA,FA368005,Lauh Bhasma (Vanaspati Yog) 5g,लौह भस्म (वनस्पती योग) 5 ग्राम,5,g,Powder (Processed Mineral),70,58.3
+BHASMA,FA368010,Lauh Bhasma (Vanaspati Yog) 10g,लौह भस्म (वनस्पती योग) 10 ग्राम,10,g,Powder (Processed Mineral),145,120.8
+BHASMA,FA370005,Mandur Bhasma 5g,मंडूर भस्म 5 ग्राम,5,g,Powder (Processed Mineral),50,41.7
+BHASMA,FA370010,Mandur Bhasma 10g,मंडूर भस्म 10 ग्राम,10,g,Powder (Processed Mineral),105,87.5
+BHASMA,FA375001,Mukta (Moti) Bhasma 1g,मुक्ता (मोती) भस्म 1 ग्राम,1,g,Powder (Processed Mineral),760,633.3
+BHASMA,FA375500,Mukta (Moti) Bhasma 500mg,मुक्ता (मोती) भस्म 500 मिग्रा,500,mg,Powder (Processed Mineral),415,345.8
+BHASMA,FA377005,Muktashukti Bhasma M.Seep 5g,मुक्ताशक्ति भस्म एम. सीप 5 ग्राम,5,g,Powder (Processed Mineral),85,70.8
+BHASMA,FA378002,Praval Bhasma 2.5g,प्रवाल भस्म 2.5 ग्राम,2.5,g,Powder (Processed Mineral),165,137.5
+BHASMA,FA378005,Praval Bhasma 5g,प्रवाल भस्म 5 ग्राम,5,g,Powder (Processed Mineral),320,266.7
+BHASMA,FA380002,Rajat (Chandi) Bhasma 2.5g,रजत (चांदी) भस्म 2.5 ग्राम,2.5,g,Powder (Processed Mineral),825,687.5
+BHASMA,FA381005,Shankh Bhasma 5g,शंख भस्म 5 ग्राम,5,g,Powder (Processed Mineral),85,70.8
+BHASMA,FA381010,Shankh Bhasma 10g,शंख भस्म 10 ग्राम,10,g,Powder (Processed Mineral),135,112.5
+BHASMA,FA383005,Swarnamakshik Bhasma 5g,स्वर्णमाक्षिक भस्म 5 ग्राम,5,g,Powder (Processed Mineral),100,83.3
+BHASMA,FA238001,Swarna Bhasma 1g,स्वर्ण भस्म 1 ग्राम,1,g,Powder (Processed Mineral),29000,24166.7
+BHASMA,FA238125,Swarna Bhasma 125mg,स्वर्ण भस्म 125 मिग्रा,125,mg,Powder (Processed Mineral),4800,4000
+BHASMA,FA238500,Swarna Bhasma 500mg,स्वर्ण भस्म 500 मिग्रा,500,mg,Powder (Processed Mineral),15210,12675
+CHURNA,FA405060,Avipattikar Churna 60g,अविपत्तिकर चूर्ण 60 ग्राम,60,g,Powder,165,137.5
+CHURNA,FA405100,Avipattikar Churna 100g,अविपत्तिकर चूर्ण 100 ग्राम,100,g,Powder,235,195.8
+CHURNA,FA140060,Avipattikar Tablets 60 Tabs,अविपत्तिकर गोलियाँ 60 टैब्स,60,tabs,Tablet,185,154.2
+CHURNA,FA404060,Ashwagandha Churna 60g,अश्वगंधा चूर्ण 60 ग्राम,60,g,Powder,125,104.2
+CHURNA,FA404100,Ashwagandha Churna 100g,अश्वगंधा चूर्ण 100 ग्राम,100,g,Powder,200,166.7
+CHURNA,FA404500,Ashwagandha Churna 500g,अश्वगंधा चूर्ण 500 ग्राम,500,g,Powder,825,687.5
+CHURNA,FA400100,Amla Churna 100g,आमला चूर्ण 100 ग्राम,100,g,Powder,110,91.7
+CHURNA,FA403100,Arjun Chhal Churna 100g,अर्जुन छाल चूर्ण 100 ग्राम,100,g,Powder,115,95.8
+CHURNA,FA412060,Chopchinyadi Churna 60g,चोपचिन्यादि चूर्ण 60 ग्राम,60,g,Powder,180,150
+CHURNA,FA563100,Dhatupaushtik Churna 100g,धातुपौष्टिक चूर्ण 100 ग्राम,100,g,Powder,345,287.5
+CHURNA,FA422100,Gokharu Churna 100g,गोखरू चूर्ण 100 ग्राम,100,g,Powder,135,112.5
+CHURNA,FA401100,Haritaki Churna 100g,हरीतकी चूर्ण 100 ग्राम,100,g,Powder,105,87.5
+CHURNA,FA415030,Hingwastak Churna 30g,हिंग्वाष्टक चूर्ण 30 ग्राम,30,g,Powder,105,87.5
+CHURNA,FA415060,Hingwastak Churna 60g,हिंग्वाष्टक चूर्ण 60 ग्राम,60,g,Powder,170,141.7
+CHURNA,FA415500,Hingwastak Churna 500g,हिंग्वाष्टक चूर्ण 500 ग्राम,500,g,Powder,1040,866.7
+CHURNA,FA411003,Lavan Bhaskar Churna 3g* 100 Sachet Jar,लवण भास्कर चूर्ण 3 ग्राम* 100 पाउच जार,3,g,Powder,440,366.7
+CHURNA,FA41100302,Lavan Bhaskar Churna 3g 30+10 Sac. Extra CP,लवण भास्कर चूर्ण 3 ग्राम 30+10 पाउच एक्स्ट्रा सी.पी.,3,g,Powder,150,125
+CHURNA,FA411030,Lavan Bhaskar Churna 30g - Container (PH),लवण भास्कर चूर्ण 3 ग्राम - कंटेनर (पीएच),30,g,Powder,50,41.7
+CHURNA,FA41112P,Lavan Bhaskar Churna 120g,लवण भास्कर चूर्ण 120 ग्राम,120,g,Powder,135,112.5
+CHURNA,FA41130P,Lavan Bhaskar Churna 30g - Packet,लवण भास्कर चूर्ण 30 ग्राम - पैकेट,30,g,Powder,50,41.7
+CHURNA,FA41150P,Lavan Bhaskar Churna - 500g,लवण भास्कर चूर्ण - 500 ग्राम,500,g,Powder,400,333.3
+CHURNA,FA41160P,Lavan Bhaskar Churna - 60g,लवण भास्कर चूर्ण - 60 ग्राम,60,g,Powder,95,79.2
+CHURNA,FA397100,Mulethi Churna 100g,मुलेठी चूर्ण 100 ग्राम,100,g,Powder,130,108.3
+CHURNA,FA418030,(Maha) Sudarshana Churna 30g,(महा) सुदर्शन चूर्ण 30 ग्राम,30,g,Powder,95,79.2
+CHURNA,FA418060,(Maha) Sudarshana Churna 60g,(महा) सुदर्शन चूर्ण 60 ग्राम,60,g,Powder,170,141.7
+CHURNA,FA418500,(Maha) Sudarshana Churna 500g,(महा) सुदर्शन चूर्ण 500 ग्राम,500,g,Powder,1085,904.2
+CHURNA,FA542060,Mahasudarshan Tablet 60Tabs,महासुदर्शन टैबलेट 60 टैब्स,60,tabs,Tablet,150,125
+CHURNA,FA429060,Panchsakar Churna 60g,पंचसकार चूर्ण 60 ग्राम,60,g,Powder,105,87.5
+CHURNA,FA423060,Pushyanug Churna (N.K.Y) 60g,पुष्यानुग चूर्ण (एन.के.वाई) 60 ग्राम,60,g,Powder,140,116.7
+CHURNA,FA427030,Sitopaladi Churna 30g,सितोपलादि चूर्ण 30 ग्राम,30,g,Powder,120,100
+CHURNA,FA427060,Sitopaladi Churna 60g,सितोपलादि चूर्ण 60 ग्राम,60,g,Powder,190,158.3
+CHURNA,FA427100,Sitopaladi Churna 100g,सितोपलादि चूर्ण 100 ग्राम,100,g,Powder,275,229.2
+CHURNA,FA427500,Sitopaladi Churna 500g,सितोपलादि चूर्ण 500 ग्राम,500,g,Powder,990,825
+CHURNA,FA424100,Safed Musli Churna 100g,सफ़ेद मूसली चूर्ण 100 ग्राम,100,g,Powder,495,412.5
+CHURNA,FA426060,Shivakshar Pachan Churna 60g,शिवाक्षार पाचन चूर्ण 60 ग्राम,60,g,Powder,85,70.8
+CHURNA,FA421100,Shatavari Churna 100g,शतावरी चूर्ण 100 ग्राम,100,g,Powder,200,166.7
+CHURNA,FA425060,Shatawaryadi Churna 60g,शतावर्यादि चूर्ण 60 ग्राम,60,g,Powder,110,91.7
+CHURNA,FA431060,Talisadi Churna 60g,तालिसादि चूर्ण 60 ग्राम,60,g,Powder,130,108.3
+CHURNA,FA395100,Trikatu Churna 100g,त्रिकटु चूर्ण 100 ग्राम,100,g,Powder,170,141.7
+CHURNA,FA134060,Triphala Tablets 60Tabs,त्रिफला टैबलेट 60 टैब्स,60,tabs,Tablet,95,79.2
+CHURNA,FA435060,Trifala Churna (Pktl) 60g,त्रिफला चूर्ण (पैकेट) 60 ग्राम,60,g,Powder,65,54.2
+CHURNA,FA435120,Trifala Churna (Phial) 120g,त्रिफला चूर्ण (शीशी) 120 ग्राम,120,g,Powder,100,83.3
+CHURNA,FA435500,Trifala Churna 500g,त्रिफला चूर्ण 500 ग्राम,500,g,Powder,250,208.3
+GHRIT,FA451100,Brahmi Ghrit 100g,ब्राह्मी घृत 100 ग्राम,100,g,Medicated Ghee,340,283.3
+GHRIT,FA430100,Panchatikta Ghrit 100g,पंचतिक्त घृत 100 ग्राम,100,g,Medicated Ghee,265,220.8
+GHRIT,FA452100,Phalkalyan Ghrit 100g,फलकल्याण घृत 100 ग्राम,100,g,Medicated Ghee,335,279.2
+GHRIT,FA453100,Trifla Ghrit 100g,त्रिफला घृत 100 ग्राम,100,g,Medicated Ghee,275,229.2
+GUGGULU,FA462060,Amritadi Guggulu 60Tabs,अमृतादि गुग्गुलु 60 टैब्स,60,tabs,Tablet,180,150
+GUGGULU,FA470040,Gokshuradi Guggulu 40 Tabs,गोक्षुरादि गुग्गुलु 40 टैब्स,40,tabs,Tablet,130,108.3
+GUGGULU,FA4701TS,Gokshuradi Guggulu 1000 Tabs,गोक्षुरादि गुग्गुलु 1000 टैब्स,1000,tabs,Tablet,2255,1879.2
+GUGGULU,FA468060,Kaishore Guggulu 60Tabs,कैशोर गुग्गुलु 60 टैब्स,60,tabs,Tablet,125,104.2
+GUGGULU,FA46810001,Kaishore Guggulu 1000 Tabs (CS-8),कैशोर गुग्गुलु 1000 टैब्स (सीएस-8),1000,tabs,Tablet,1710,1425
+GUGGULU,FA646040,Kanchnar Guggulu 40Tabs,कांचनार गुग्गुलु 40 टैब्स,40,tabs,Tablet,95,79.2
+GUGGULU,FA646080,Kanchnar Guggulu 80Tabs,कांचनार गुग्गुलु 80 टैब्स,80,tabs,Tablet,160,133.3
+GUGGULU,FA230040,Laksha Guggulu 40 Tabs,लाक्षा गुग्गुलु 40 टैब्स,40,tabs,Tablet,155,129.2
+GUGGULU,FA46310001,Maha Yograj Guggulu 1000 Tabs (CS-15),महा योगराज गुग्गुलु 1000 टैब्स (सीएस-15),1000,tabs,Tablet,5280,4400
+GUGGULU,FA461060,Rasnadi Guggulu 60 Tabs,रास्नादि गुग्गुलु 60 टैब्स,60,tabs,Tablet,195,162.5
+GUGGULU,FA469040,Simhanad Guggulu 40 Tabs,सिंहनाद गुग्गुलु 40 टैब्स,40,tabs,Tablet,138,115
+GUGGULU,FA4691TS,Simhanad Guggulu 1000 Tabs,सिंहनाद गुग्गुलु 1000 टैब्स,1000,tabs,Tablet,2195,1829.2
+GUGGULU,FA466040,Trifla Guggulu 40Tabs,त्रिफला गुग्गुलु 40 टैब्स,40,tabs,Tablet,105,87.5
+GUGGULU,FA472040,Trayodashang Guggulu 40 Tabs,त्रयोदशांग गुग्गुलु 40 टैब्स,40,tabs,Tablet,125,104.2
+GUGGULU,FA463010,Yograj Guggulu (Maha) 10Tabs,योगराज गुग्गुलु (महा) 10 टैब्स,10,tabs,Tablet,95,79.2
+GUGGULU,FA463040,Yograj Guggulu (Maha) 40Tabs,योगराज गुग्गुलु (महा) 40 टैब्स,40,tabs,Tablet,330,275
+GUGGULU,FA463400,Yograj Guggulu (Maha) 400Tabs,योगराज गुग्गुलु (महा) 400 टैब्स,400,tabs,Tablet,2640,2200
+GUGGULU,FA464060,Yograj Guggulu 60Tabs,योगराज गुग्गुलु 60 टैब्स,60,tabs,Tablet,125,104.2
+GUGGULU,FA464120,Yograj Guggulu 120Tabs,योगराज गुग्गुलु 120 टैब्स,120,tabs,Tablet,205,170.8
+GUGGULU,FA464350,Yograj Guggulu 350Tabs,योगराज गुग्गुलु 350 टैब्स,350,tabs,Tablet,485,404.2
+KADHA,FA594450,Aampachak Kadha 450ml,आमपाचक काढ़ा 450 मि. ली.,450,ml,Liquid,235,195.8
+KADHA,FA527225,Dashmool Kwath (Kadha) 225ml,दशमूल क्वाथ (काढ़ा) 225 मि. ली.,225,ml,Liquid,145,120.8
+KADHA,FA527450,Dashmool Kwath (Kadha) 450ml,दशमूल क्वाथ (काढ़ा) 450 मि. ली.,450,ml,Liquid,255,212.5
+KADHA,FA521450,Gokshur Kadha 450ml,गोक्षुर काढ़ा 450 मि. ली.,450,ml,Liquid,220,183.3
+KADHA,FA539450,Mahamanjisthadi Kwath 450ml,महामंजिष्ठादि क्वाथ 450 मि. ली.,450,ml,Liquid,285,237.5
+KADHA,FA537450,Maharasnadi Kwath with Guggulu 450ml,महारास्नादि क्वाथ गुग्गुलु युक्त 450 मि. ली.,450,ml,Liquid,290,241.7
+KADHA,FA528225,Maharasnadi Kwath (Kadha) 225ml,महारास्नादि क्वाथ (काढ़ा) 225 मि. ली.,225,ml,Liquid,145,120.8
+KADHA,FA528450,Maharasnadi Kwath (Kadha) 450ml,महारास्नादि क्वाथ (काढ़ा) 450 मि. ली.,450,ml,Liquid,255,212.5
+KADHA,FA538225,Maha Sudarshan Kwath 225ml,महा सुदर्शन क्वाथ 225 मि. ली.,225,ml,Liquid,165,137.5
+KADHA,FA538450,Maha Sudarshan Kwath 450ml,महा सुदर्शन क्वाथ 450 मि. ली.,450,ml,Liquid,295,245.8
+KADHA,FA522450,Pathyadi Kadha 450ml,पथ्यादि काढ़ा 450 मि. ली.,450,ml,Liquid,230,191.7
+KADHA,FA595450,Rasnasaptak Kadha 450ml,रस्नासप्तक काढ़ा 450 मि. ली.,450,ml,Liquid,215,179.4
+KUPI PAKWA RASAYAN,FA147010,Makardhawaj 10Tabs,मकरध्वज 10 टैब्स,10,tabs,Tablet,110,91.7
+KUPI PAKWA RASAYAN,FA480010,Sidhha Makardhawaj Special 10Tabs,सिद्ध मकरध्वज स्पेशल 10 टैब्स,10,tabs,Tablet,3635,3029.2
+KUPI PAKWA RASAYAN,FA480030,Sidhha Makardhawaj Special 30Tabs,सिद्ध मकरध्वज स्पेशल 30 टैब्स,30,tabs,Tablet,8990,7491.7
+KUPI PAKWA RASAYAN,FA487005,Swarna Bang 5g,स्वर्ण बंग 5 ग्राम,5,g,Powder / Solid,185,154.2
+KUPI PAKWA RASAYAN,FA146010,Sidhha Makardhawaj 10 Tabs,सिद्ध मकरध्वज 10 टैब्स,10,tabs,Tablet,190,158.3
+LAUH MANDOOR,FA503040,Amlapittantak Lauh 40Tabs,अम्लपित्तान्तक लौह 40 टैब्स,40,tabs,Tablet,155,129.2
+LAUH MANDOOR,FA513005,Dhatri Lauh 5g,धात्री लौह 5 ग्राम,5,g,Powder / Solid,65,54.2
+LAUH MANDOOR,FA010040,Medohar Vidangadi Lauh 40 Tabs,मेदोहर विडंगादि लौह 40 टैब्स,40,tabs,Tablet,120,100
+LAUH MANDOOR,FA504005,Navayas Lauh 5g,नवायस लौह 5 ग्राम,5,g,Powder / Solid,55,45.8
+LAUH MANDOOR,FA505040,Navayas Lauh 40 Tabs,नवायस लौह 40 टैब्स,40,tabs,Tablet,110,91.7
+LAUH MANDOOR,FA506005,Pradarantak Lauh 5g,प्रदरांतक लौह 5 ग्राम,5,g,Powder / Solid,60,50
+LAUH MANDOOR,FA508005,Punarnava Mandoor 5g,पुनर्नवा मंडूर 5 ग्राम,5,g,Powder / Solid,50,41.7
+LAUH MANDOOR,FA508015,Punarnava Mandoor 15g,पुनर्नवा मंडूर 15 ग्राम,15,g,Powder / Solid,135,112.5
+LAUH MANDOOR,FA509040,Punarnavadi Mandoor 40 Tabs,पुनर्नवादि मंडूर 40 टैब्स,40,tabs,Tablet,125,104.2
+LAUH MANDOOR,FA450010,Sapatamrit Lauh 10g,सप्तामृत लौह 10 ग्राम,10,g,Powder / Solid,45,37.5
+LAUH MANDOOR,FA449040,Saptamrit Lauh 40Tabs,सप्तामृत लौह 40 टैब्स,40,tabs,Tablet,100,83.3
+LAUH MANDOOR,FA510005,Sarbjwarhar Lauh 5g,सर्वज्वरहर लौह 5 ग्राम,5,g,Powder / Solid,75,62.5
+LAUH MANDOOR,FA512008,Vishama Jwarantak Lauh 8Tabs,विषमज्वारन्तक लौह 8 टैब्स,8,tabs,Tablet,745,620.8
+OTHERS,FA549050,Dabur Madhu 50g,डाबर मधु 50 ग्राम,50,g,Powder / Solid,50,42.2
+OTHERS,FA549020N,Dabur Madhu 20g,डाबर मधु 20 ग्राम,20,g,Powder / Solid,25,21.2
+OTHERS,FA22322502,Shankhpushpi 225ml + 125ml Scheme,शंखपुष्पी 225 मि. ली. + 125 मि. ली. स्कीम,125,ml,Liquid,150,125
+OTHERS,FA22345001,Shankhpushpi Syrup 450ml+225ml Combipack,शंखपुष्पी सिरप 450 मि. ली. + 225 मि. ली.,225,ml,Syrup,275,229.2
+PARPATI,FA576005,Bol Parpati 5g,बोल पर्पटी 5 ग्राम,5,g,Powder (Processed Mineral),90,75
+PARPATI,FA582015,Kshar Parpati Vajrakshar 15g,क्षार पर्पटी वज्रक्षार 15 ग्राम,15,g,Powder (Processed Mineral),145,120.8
+PARPATI,FA578005,Panchamrit Parpati 5g,पंचामृत पर्पटी 5 ग्राम,5,g,Powder (Processed Mineral),110,91.7
+PARPATI,FA580001,Swarna Parpati 1g,स्वर्ण पर्पटी 1 ग्राम,1,g,Powder (Processed Mineral),2850,2375
+PISHTI,FA601005,Jaharmohara Pishti 5gs,जहरमोहरा पिष्टी 5 ग्राम,5,g,Powder (Processed Mineral),90,75
+PISHTI,FA609002,Kaharva Pishti (Tkt.Mani) 2.5g,कहरवा पिष्टी (तृणकान्तमणि) 2.5 ग्राम,2.5,g,Powder (Processed Mineral),160,133.3
+PISHTI,FA603001,Mukta (Moti) Pishti 1g,मुक्ता (मोती) पिष्टी 1 ग्राम,1,g,Powder (Processed Mineral),670,558.3
+PISHTI,FA604005,Muktashukti Pishti* M. Sep 5g,मुक्ताशुक्ति पिष्टी एम.सिप 5 ग्राम,5,g,Powder (Processed Mineral),85,70.8
+PISHTI,FA606002,Praval Pishti 2.5g,प्रवाल पिष्टी 2.5 ग्राम,2.5,g,Powder (Processed Mineral),125,104.2
+PISHTI,FA606005,Praval Pishti 5g,प्रवाल पिष्टी 5 ग्राम,5,g,Powder (Processed Mineral),240,200
+PISHTI,FA606010,Praval Pishti 10g,प्रवाल पिष्टी 10 ग्राम,10,g,Powder (Processed Mineral),400,333.3
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA304005,Brahmi Vati (KSMAK Yukt) 5Tabs,ब्राह्मी वटी (KSMAK युक्त) 5 टैब्स,5,tabs,Tablet,445,370.8
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA304010,Brahmi Bati (K.S.M.A.K.Yukt) 10Tabs,ब्राह्मी वटी (K.S.M.A.K.युक्त) 10 टैब्स,10,tabs,Tablet,830,691.7
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA662005,Vasant Kusumakar Ras Gold 5Tabs,वसंत कुसुमाकर रस गोल्ड 5 टैब्स,5,tabs,Tablet,710,591.7
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA662010,Vasant Kusumakar Ras Gold 10Tabs,वसंत कुसुमाकर रस गोल्ड 10 टैब्स,10,tabs,Tablet,1530,1275
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA662030,Vasant Kusumakar Ras Gold - 30Tabs,वसंत कुसुमाकर रस गोल्ड - 30 टैब्स,30,tabs,Tablet,4230,3525
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA662060,Vasant Kusumakar Ras 60Tabs,वसंत कुसुमाकर रस 60 टैब्स,60,tabs,Tablet,7280,6066.7
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA662100,Vasant Kusumakar Ras Gold 100Tabs,वसंत कुसुमाकर रस 100 टैब्स,100,tabs,Tablet,12370,10308.3
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA665010,Vasant Malti Ras (Gold) 10Tabs,वसन्त मालती रस (गोल्ड) 10 टैब्स,10,tabs,Tablet,1525,1270.8
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA665030,Vasant Malti Ras 30Tabs,वसन्त मालती रस 30 टैब्स,30,tabs,Tablet,4230,3525
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA663010,Brihat Vat Gajankush Ras 10Tabs,बृहत वात गजानकुश रस 10 टैब्स,10,tabs,Tablet,1750,1458.3
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA674010,Chintamani Ras (Gold) 10Tabs,चिंतामणि रस (गोल्ड) 10 टैब्स,10,tabs,Tablet,1260,1050
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA671010,Chaturmukh Ras (Gold) 10Tabs,चतुर्मुख रस (गोल्ड) 10 टैब्स,10,tabs,Tablet,1650,1375
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA775010,Garbha Chintamani Ras Vr 10Tabs,गर्भ चिंतामणि रस वी.आर. 10 टैब्स,10,tabs,Tablet,1915,1595.8
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA686010,Jaimangal Ras (Gold) 10Tabs,जयमंगल रस (गोल्ड) 10 टैब्स,10,tabs,Tablet,3440,2866.7
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA701005,Kumarkalyan Ras (Gold) 5Tabs,कुमारकल्याण रस (गोल्ड) 5 टैब्स,5,tabs,Tablet,2645,2204.2
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA701010,Kumarkalyan Ras (Gold) 10Tabs,कुमारकल्याण रस (गोल्ड) 10 टैब्स,10,tabs,Tablet,4760,3966.7
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA707010,Mahalaxmivilas Ras (Gold) 10Tabs,महालक्ष्मीविलास रस (गोल्ड) 10 टैब्स,10,tabs,Tablet,835,695.8
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA707030,Mahalaxmivilas Ras (Gold) 30Tabs,महालक्ष्मीविलास रस (गोल्ड) 30 टैब्स,30,tabs,Tablet,2180,1816.7
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA732005,Rasraj Ras (Gold) 5Tabs,रसराज रस (गोल्ड) 5 टैब्स,5,tabs,Tablet,1120,933.3
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA732010,Rasraj Ras (Gold) 10Tabs,रसराज रस (गोल्ड) 10 टैब्स,10,tabs,Tablet,2415,2012.5
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA732030,Rasraj Ras (Gold) 30Tabs,रसराज रस (गोल्ड) 30 टैब्स,30,tabs,Tablet,6085,5070.8
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA739030,Shwas Chintamani Ras (Gold) 30Tabs,श्वास चिंतामणि रस (गोल्ड) 30 टैब्स,30,tabs,Tablet,3570,2975
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA747010,Shwaskaschintamani Ras 10Tabs,श्वास कास चिंतामणि रस 10 टैब्स,10,tabs,Tablet,2310,1925
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA237030,Swarna Prashan Tablets 30Tabs,स्वर्ण प्राशन टैब्स - 30 टैब्स,30,tabs,Tablet,2830,2358.3
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA311002,Shilajatwadi Vati (Gold) 2g - 5Tabs,शिलाजत्वादि बटी (गोल्ड) 2 ग्राम - 5 टैब्स,5,tabs,Tablet,2080,1733.3
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA750010,Sutshekhar Ras (Gold) 10Tabs,सूतशेखर रस (गोल्ड) 10 टैब्स,10,tabs,Tablet,1525,1270.8
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA750030,Sutshekhar Ras Vr (Gold) 30Tabs,सुतशेखर रस वीआर (गोल्ड) 30 टैब्स,30,tabs,Tablet,4100,3416.7
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA739010,Shwas Chintamani Ras Gold 10Tabs,श्वास चिंतामणि रस गोल्ड 10 टैब्स,10,tabs,Tablet,1455,1212.5
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA752010,Trilokyachintamaniras (Gold) 10Tabs,त्रैलोक्यचिन्तामणिरस (गोल्ड) 10 टैब्स,10,tabs,Tablet,2250,1875
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA758010,Vr-Bangeshwar Ras (Gold) 10Tabs,वृहत वंगेश्वर रस (स्वर्ण) 10 टैब्स,10,tabs,Tablet,1455,1212.5
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA758030,Vr-Bangeshwar Ras (Gold) 30Tabs,वृहत वंगेश्वर रस (स्वर्ण) 30 टैब्स,30,tabs,Tablet,3900,3250
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA760010,Vr-Purnachand Ras (Gold) 10Tabs,वृहत-पूर्णचंद रस (गोल्ड) 10 टैब्स,10,tabs,Tablet,1025,854.2
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA760030,Vr-Purnachand Ras (Gold) 30Tabs,वृहत-पूर्णचंद रस (गोल्ड) 30 टैब्स,30,tabs,Tablet,2310,1925
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA762005,Vr. Vat Chintamani Ras Gold 5Tabs,वृहत् वात चिंतामणि रस (स्वर्ण) 5 टैब्स,5,tabs,Tablet,1545,1287.5
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA762010,Vr. Vat Chintamani Ras Gold 10Tabs,वृहत् वात चिंतामणि रस (स्वर्ण) 10 टैब्स,10,tabs,Tablet,3375,2812.5
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA762030,Vr. Vat Chintamani Ras (Gold) 30Tabs,वृहत् वात चिंतामणि रस (स्वर्ण) 30 टैब्स,30,tabs,Tablet,8600,7166.7
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA764005,Yogendra Ras (Gold) 5Tabs,योगेन्द्र रस (गोल्ड) 5 टैब्स,5,tabs,Tablet,2060,1716.7
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA764010,Yogendra Ras (Gold) 10Tabs,योगेन्द्र रस (गोल्ड) 10 टैब्स,10,tabs,Tablet,4365,3637.5
+RAS RASAYAN (SWARNA YUKTA) GOLD,FA764030,Yogendra Ras (Gold) 30Tabs,योगेन्द्र रस (गोल्ड) 30 टैब्स,30,tabs,Tablet,11240,9366.7
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA651040,Agnikumar Ras 40 Tabs,अग्निकुमार रस 40 टैब्स,40,tabs,Tablet,55,45.8
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA654040,Amvatari Ras 40 Tabs,आमवातारी रस 40 टैब्स,40,tabs,Tablet,120,100
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA654080,Amvatari Ras 80 Tabs,आमवातारी रस 80 टैब्स,80,tabs,Tablet,150,125
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA655040,Anand Bhairava Ras Jwar 40 Tabs,आनंद भैरव रस ज्वर 40 टैब्स,40,tabs,Tablet,85,70.8
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA655120,Anand Bhairava Ras Jwar 120 Tabs,आनंद भैरव रस ज्वर 120 टैब्स,120,tabs,Tablet,165,137.5
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA765040,Arsh Kuthar Ras 40Tabs,अर्श कुठार रस 40 टैब्स,40,tabs,Tablet,135,112.5
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA769005,Bolbaddha Ras 5g,बोलबद्ध रस 5 ग्राम,5,g,Powder / Solid,105,87.5
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA668020,Chandramrit Ras 20Tabs,चंद्रामृत रस 20 टैब्स,20,tabs,Tablet,75,62.5
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA673005,Chatushasthi Prahari Pipli 5g,चतुषष्ठी प्रहरी पिपली 5 ग्राम,5,g,Powder / Solid,65,54.2
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA675040,Dantodbhedgadantak Ras 40Tabs,दन्तोद्भेदगदान्तक रस 40 टैब्स,40,tabs,Tablet,70,58.3
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA767040,Ekangvir Ras 40Tabs,एकांगवीर रस 40 टैब्स,40,tabs,Tablet,160,133.3
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA677040,Gandhak Rasayan 40Tabs,गंधक रसायन 40 टैब्स,40,tabs,Tablet,135,112.5
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA678040,Garbhapal Ras 40Tabs,गर्भपाल रस 40 टैब्स,40,tabs,Tablet,90,75
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA679020,Grahani Kapat Ras 20Tabs,ग्रहणी कपाट रस 20 टैब्स,20,tabs,Tablet,90,75
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA682040,Hridayarnava Ras 40Tabs,हृदयार्णव रस 40 टैब्स,40,tabs,Tablet,170,141.7
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA683040,Ichhabhedi Ras (J.Yukta) 40Tabs,इच्छाभेदी रस (जयपाल युक्त) 40 टैब्स,40,tabs,Tablet,100,83.3
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA690040,Kafkuthar Ras (T.B.Y.) 40Tabs,कफकुठार रस (टी.बी.वाई.) 40 टैब्स,40,tabs,Tablet,95,79.2
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA692020,Kamdudha Ras 20Tabs,कामदूधा रस 20 टैब्स,20,tabs,Tablet,80,66.7
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA693020,Kamdudha Ras 20Tabs (Moti Yukta),कामदूधा रस 20 टैब्स (मोती युक्त),20,tabs,Tablet,270,225
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA700040,Krimimudgar Ras 40Tabs,कृमिमुदगर रस 40 टैब्स,40,tabs,Tablet,105,87.5
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA688040,Kufketu Ras 40Tabs,कफकेतु रस 40 टैब्स,40,tabs,Tablet,60,50
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA704010,Laxmivilas Ras (Nardiya) 10Tabs,लक्ष्मीविलास रस (नारदीय) 10 टैब्स,10,tabs,Tablet,70,58.3
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA70410001,Laximivilas Ras (Nardiya) 1000Tabs (CS-15),लक्ष्मीविलास रस (नारदीय) 1000 टैब्स (सीएस-15),1000,tabs,Tablet,2690,2241.7
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA519035T,Mugdha Ras 35 Tablets,मुग्ध रस 35 टैब्स,35,tabs,Tablet,150,125
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA712040,Mrityunjai Ras 40Tabs,मृत्युंजय रस 40 टैब्स,40,tabs,Tablet,75,62.5
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA710040,Mahavatvidhvansan Ras 40Tabs,महावातविध्वंसन रस 40 टैब्स,40,tabs,Tablet,120,100
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA705040,Mahajwarankush Ras 40Tabs,महाज्वरांकुश रस 40 टैब्स,40,tabs,Tablet,70,58.3
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA711010,Mrigank Ras (Gold) 10Tabs,मृगांक रस (स्वर्ण) 10 टैब्स,10,tabs,Tablet,4230,3525
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA715005,Nagarjunabhra Ras 5g,नागार्जुनाभ्र रस 5 ग्राम,5,g,Powder / Solid,85,70.8
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA716040,Nastpuspantak Ras*Ch.T.Y 40 Tabs,नष्टपुष्पंतक रस*Ch.T.Y 40 टैब्स,40,tabs,Tablet,210,175
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA717060,Nityanand Ras (T.B.Y.) 60 Tabs,नित्यानंद रस (T.B.Y.) 60 टैब्स,60,tabs,Tablet,185,154.2
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA724005,Pradarantak Ras 5g,प्रदरांतक रस 5 ग्राम,5,g,Powder / Solid,140,116.7
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA720020,Praval Panchamrit Ras 20Tabs,प्रवाल पंचामृत रस 20 टैब्स,20,tabs,Tablet,435,362.5
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA631040T,Pushpdhanwa Ras 40tab T,पुष्पधन्वा रस 40 टैब्स टी,40,tabs,Tablet,300,250
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA730010,Ras Pipari 10Tabs,रस पिपरी 10 टैब्स,10,tabs,Tablet,105,87.5
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA530010,Rasminkya Ras 10gs,रसमाणिक्य रस 10 ग्राम,10,g,Powder / Solid,170,141.7
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA485002,Ras Sindur (Samgunjarit) 2.5g,रस सिन्दूर (समगुण जारित) 2.5 ग्राम,2.5,g,Powder / Solid,105,87.5
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA148002,Ras Sindur (Shadguna Jarit) 2.5gs,रस सिंदूर (षड्गुण जारित) 2.5 ग्राम,2.5,g,Powder / Solid,165,137.5
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA735020,Shirahsuladrivajara Ras 20Tabs,शिरः शूलादिवज्र रस 20 टैब्स,20,tabs,Tablet,90,75
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA738020,Shringarabhra Ras 20Tabs,श्रृंगराभ्र रस 20 टैब्स,20,tabs,Tablet,80,66.7
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA744040,Smriti Sagar Ras (T.B.Y.) 40Tabs,स्मृतीसागर रस (T.B.Y.) 40 टैब्स,40,tabs,Tablet,110,91.7
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA740040,Shwaskuthar Ras (M.Y.) 40Tabs,श्वासकुठार रस (एम.वाई.) 40 टैब्स,40,tabs,Tablet,100,83.3
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA749020,Sutsekhar Ras 20Tabs (Without Gold),सूतशेखर रस 20 टैब्स (स्वर्ण रहित),20,tabs,Tablet,115,95.8
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA309040,Tarkeshwar Ras 40Tabs,तारकेश्वर रस 40 टैब्स,40,tabs,Tablet,160,133.3
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA753040,Tribhuwankirti Ras 40Tabs,त्रिभुवनकीर्ति रस 40 टैब्स,40,tabs,Tablet,90,75
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA756040,Vatgajankush Ras 40Tabs,वातगजांकुश रस 40 टैब्स,40,tabs,Tablet,85,70.8
+RAS RASAYAN (SWARNA RAHIT) NON-GOLD,FA755010,Vatkulantak Ras - 10Tabs,वातकुलांतक रस 10 टैब्स,10,tabs,Tablet,310,258.3
+SHODHIT DRAVYA SATVA,FA529015,Gandhak Shodhit 15g,गंधक शोधित 15 ग्राम,15,g,Powder / Solid,90,75
+SHODHIT DRAVYA SATVA,FA533010,Giloy Satva 10g,गिलोय सत्व 10 ग्राम,10,g,Powder / Solid,60,50
+SHODHIT DRAVYA SATVA,FA533050,Giloy Satva 50g,गिलोय सत्व 50 ग्राम,50,g,Powder / Solid,200,166.7
+TAIL,FA842010T,Anu Tailam 10ml,अणू तैलम 10 मि. ली.,10,ml,Oil,110,91.7
+TAIL,FA180005,Chandan Ka Tail 5ml,चंदन का तैल 5 मि. ली.,5,ml,Oil,2860,2383.3
+TAIL,FA814100,Dhanvantara Tail 100ml,धन्वंतर तैल 100 मि. ली.,100,ml,Oil,120,100
+TAIL,FA835051,Erand Oil 50ml,एरंड ऑयल 50 मि. ली.,50,ml,Oil,94,78.3
+TAIL,FA83510001,Erand Oil 100ml,एरंड ऑयल 100 मि. ली.,100,ml,Oil,145,120.8
+TAIL,FA829050,Jatyadi Tail 50ml,जात्यादि तैल 50 मि. ली.,50,ml,Oil,180,150
+TAIL,FA312002,Lavang Ka Tail 2ml,लवंग का तैल 2 मि. ली.,2,ml,Oil,55,45.8
+TAIL,FA805050,Irimedadi Tail 50ml,ईरिमेदादी तैल 50 मि. ली.,50,ml,Oil,160,133.3
+TAIL,FA810050,Maha Laxadi Tail 50ml,महा लक्षादी तैल 50 मि. ली.,50,ml,Oil,215,179.2
+TAIL,FA816050,Maha Marichadi Tail 50ml,महा मरिच्यादि तैल 50 मि. ली.,50,ml,Oil,145,120.8
+TAIL,FA812050,Maha Mash tail (Niramish) 50ml,महामाष तैल (निरामिष) 50 मि. ली.,50,ml,Oil,175,145.8
+TAIL,FA812100,Maha Mash Tail (Niramish) 100ml,महामाष तैल (निरामिष) 100 मि. ली.,100,ml,Oil,320,266.7
+TAIL,FA813050,Mahanarayan Tail 50ml,महानारायण तैल 50 मि. ली.,50,ml,Oil,120,100
+TAIL,FA813100,Mahanarayan Tail 100ml,महानारायण तैल 100 मि. ली.,100,ml,Oil,230,191.7
+TAIL,FA817100,Mahavishgarbh Tail 100ml,महाविषगर्भ तैल 100 मि. ली.,100,ml,Oil,250,208.3
+TAIL,FA819050,Neem Ka Tail 50ml,नीम का तैल 50 मि. ली.,50,ml,Oil,110,91.7
+TAIL,FA819100,Neem Ka Tail 100ml,नीम का तैल 100 मि. ली.,100,ml,Oil,150,125
+TAIL,FA807050,Prasarini tail 50ml,प्रसारिणी तैल 50 मि. ली.,50,ml,Oil,150,125
+TAIL,FA822025,Shadbindu tail 25ml,षडबिंदु तैल 25 मि. ली.,25,ml,Oil,100,83.3
+TAIL,FA822050,Shadbindu Tail 50ml,षडबिंदु तैल 50 मि. ली.,50,ml,Oil,175,145.8
+TAIL,FA821050,Shankhapushpi Tail 50ml,शंखपुष्पी तैल 50 मि. ली.,50,ml,Oil,125,104.2
+TAIL,FA823025,Shri Gopal Tail 25ml,श्री गोपाल तैल 25 मि. ली.,25,ml,Oil,215,179.2
+TAIL,FA823050,ShriGopal Tail New 50ml,श्री गोपाल तैल न्यू 50 मि. ली.,50,ml,Oil,390,325
+TAIL,FA831025,Tuvrak (Chalmogra) Tail 25ml,तुवरक (चालमोगरा) तैल 25 मि. ली.,25,ml,Oil,175,145.8
+TAIL,FA831050,Tuvrak (Chalmogra) Tail 50ml,तुवरक (चालमोगरा) तैल 50 मि. ली.,50,ml,Oil,320,266.7
+TAIL,FA815050,Vishagarbh Tail 50ml,विषगर्भ तैल 50 मि. ली.,50,ml,Oil,125,104.2
+VATI-GUTIKA,FA276080,Agnitundi Vati (Ras) 80Tabs,अग्नितुंडी वटी (रस) 80 टैब्स,80,tabs,Tablet,145,120.8
+VATI-GUTIKA,FA277030,Amarsundari Gutika 30Tabs,अमरसुंदरी गुटिका 30 टैब्स,30,tabs,Tablet,95,79.2
+VATI-GUTIKA,FA278040,Arogyavardhini Gutika Ras 40Tabs,आरोग्यवर्धिनी गुटिका रस 40 टैब्स,40,tabs,Tablet,120,100
+VATI-GUTIKA,FA278080,Arogyavardhini Gutika Ras 80Tabs,आरोग्यवर्धिनी गुटिका रस 80 टैब्स,80,tabs,Tablet,215,179.2
+VATI-GUTIKA,FA27810001,Arogyavardhini Gutika 1000 Tabs (CS-15),आरोग्यवर्धिनी गुटिका 1000 टैब्स (सीएस-15),1000,tabs,Tablet,2310,1925
+VATI-GUTIKA,FA766040,Arshoghani Vati 40Tabs,अर्शोघनी वटी 40 टैब्स,40,tabs,Tablet,255,212.5
+VATI-GUTIKA,FA313020,Brahmi Vati 20Tabs,ब्राह्मी वटी 20 टैब्स,20,tabs,Tablet,75,62.5
+VATI-GUTIKA,FA313040,Brahmi Vati 40Tabs,ब्राह्मी वटी 40 टैब्स,40,tabs,Tablet,160,133.3
+VATI-GUTIKA,FA31310001,Brahmi Vati 1000Tabs (CS-15),ब्राह्मी वटी 1000 टैब्स (सीएस-15),1000,tabs,Tablet,2400,2000
+VATI-GUTIKA,FA279040,Chandraprabha Vati 40Tabs,चंद्रप्रभा वटी 40 टैब्स,40,tabs,Tablet,110,91.7
+VATI-GUTIKA,FA279080,Chandraprabha Vati 80Tabs,चंद्रप्रभा वटी 80 टैब्स,80,tabs,Tablet,185,154.2
+VATI-GUTIKA,FA27910001,Chandraprabha Vati 1000Tabs (CS-15),चंद्रप्रभा वटी 1000 टैब्स (सीएस-15),1000,tabs,Tablet,1790,1491.7
+VATI-GUTIKA,FA281080,Chitrakadi Gutika 80Tabs,चित्रकादि गुटिका 80 टैब्स,80,tabs,Tablet,110,91.7
+VATI-GUTIKA,FA534040,Giloy Ki Ghanvati 40Tabs,गिलोय की घनवटी 40 टैब्स,40,tabs,Tablet,145,120.8
+VATI-GUTIKA,FA283040,Khadiradi Gutika 40Tabs,खदिरादी गुटिका 40 टैब्स,40,tabs,Tablet,105,87.5
+VATI-GUTIKA,FA305020,Kankayan Gutika (Gulm) 20Tabs,कांकायन गुटिका (गुल्म) 20 टैब्स,20,tabs,Tablet,55,45.8
+VATI-GUTIKA,FA308040,Kutaj Ghan Vati 40Tabs,कुटज घनवटी 40 टैब्स,40,tabs,Tablet,140,116.7
+VATI-GUTIKA,FA297040,Lashunadi Vati 40Tabs,लशुनादि वटी 40 टैब्स,40,tabs,Tablet,105,87.5
+VATI-GUTIKA,FA288040,Lavangadi Vati (Kas) 40Tabs,लवंगादी वटी (कास) 40 टैब्स,40,tabs,Tablet,105,87.5
+VATI-GUTIKA,FA289040,Mahashankha Vati 40Tabs,महाशंख वटी 40 टैब्स,40,tabs,Tablet,110,91.7
+VATI-GUTIKA,FA289400,Mahashankha Vati 400Tabs,महाशंख वटी 400 टैब्स,400,tabs,Tablet,750,625
+VATI-GUTIKA,FA291040,Makardhwaj Vati 40Tabs,मकरध्वज वटी 40 टैब्स,40,tabs,Tablet,290,241.7
+VATI-GUTIKA,FA291080,Makardhwaj Vati 80Tabs,मकरध्वज वटी 80 टैब्स,80,tabs,Tablet,450,375
+VATI-GUTIKA,FA131040,Mehamudgar Vati 40Tabs,मेहमुद्गर वटी 40 टैब्स,40,tabs,Tablet,110,91.7
+VATI-GUTIKA,FA130040,Prabhakar Vati 40Tabs,प्रभाकर वटी 40 टैब्स,40,tabs,Tablet,170,141.7
+VATI-GUTIKA,FA130080,Prabhakar Vati 80Tabs,प्रभाकर वटी 80 टैब्स,80,tabs,Tablet,240,200
+VATI-GUTIKA,FA294060,Rajahpravartini Vati 60Tabs,रज: प्रवर्तिनी वटी 60 टैब्स,60,tabs,Tablet,200,166.7
+VATI-GUTIKA,FA315040T,Sarpgandha Ghanvati 40Tabs T,सर्पगंधा घनवटी 40 टैब्स,40,tabs,Tablet,290,241.7
+VATI-GUTIKA,FA298040,Sanjiwani Vati 40Tabs,संजीवनी वटी 40 टैब्स,40,tabs,Tablet,95,79.2
+VATI-GUTIKA,FA298080,Sanjiwani Vati 80Tabs,संजीवनी वटी 80 टैब्स,80,tabs,Tablet,165,137.5
+VATI-GUTIKA,FA231040,Shoolvajarani Vati 40Tabs,शूलवज्रिणी वटी 40 टैब्स,40,tabs,Tablet,160,133.3
+VATI-GUTIKA,FA592020,Sudarshan Ghanvati 20Tabs,सुदर्शन घनवटी 20 टैब्स,20,tabs,Tablet,125,104.2
+VATI-GUTIKA,FA011040,Vridhi Vadhika Vati 40Tabs,वृद्धिवाधिका वटी 40 टैब्स,40,tabs,Tablet,170,141.7
