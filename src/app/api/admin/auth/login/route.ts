@@ -79,8 +79,33 @@ export async function POST(req: Request) {
     return response;
   } catch (err) {
     console.error("Admin login error:", err);
+    const msg = err instanceof Error ? err.message : "";
+    if (msg.includes("ADMIN_JWT_SECRET_INVALID")) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Server configuration error: set ADMIN_JWT_SECRET (16+ characters) in Vercel Environment Variables and redeploy.",
+        },
+        { status: 500 }
+      );
+    }
+    if (
+      msg.includes("EMAXCONNSESSION") ||
+      msg.includes("max clients reached") ||
+      msg.includes("Can't reach database server")
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Database connection unavailable or busy. Switch Vercel DATABASE_URL to Supabase Transaction Pooler (port 6543) and redeploy.",
+        },
+        { status: 500 }
+      );
+    }
     return NextResponse.json(
-      { success: false, message: "Login failed." },
+      { success: false, message: "Login failed due to a server error." },
       { status: 500 }
     );
   }

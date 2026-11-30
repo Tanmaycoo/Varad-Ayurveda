@@ -15,13 +15,13 @@ interface SessionPayload {
 }
 
 function getSecret(): string {
-  const envSecret = process.env.ADMIN_JWT_SECRET;
-  if (envSecret && envSecret.length >= 32) {
+  const envSecret = (process.env.ADMIN_JWT_SECRET || "").trim();
+  if (envSecret.length >= 16) {
     return envSecret;
   }
   if (process.env.NODE_ENV === "production") {
     throw new Error(
-      "ADMIN_JWT_SECRET must be set to a random string of at least 32 characters in production."
+      "ADMIN_JWT_SECRET_INVALID: Set ADMIN_JWT_SECRET (at least 16 characters, 32+ recommended) in Vercel Environment Variables."
     );
   }
   return "vanaveda-local-dev-only-secret-do-not-use-in-prod";

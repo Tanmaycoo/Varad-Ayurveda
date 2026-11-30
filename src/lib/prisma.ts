@@ -1,7 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 
 function buildDatabaseUrl(): string | undefined {
-  const raw = process.env.DATABASE_URL;
+  const raw = (process.env.DATABASE_URL || "").trim().replace(/^['"]|['"]$/g, "");
   if (!raw) return undefined;
   if (!raw.startsWith("postgres://") && !raw.startsWith("postgresql://")) {
     return raw;
