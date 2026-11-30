@@ -7,25 +7,38 @@ import { commitCatalogRows, parseCatalogBuffer } from "../src/lib/catalog-import
 const prisma = new PrismaClient();
 
 async function main() {
-  // 1. Seed default Admin user
-  const adminEmail =
-    process.env.ADMIN_DEFAULT_EMAIL || "admin@vanavedaayurveda.in";
-  const adminPassword = process.env.ADMIN_DEFAULT_PASSWORD || "Admin@123";
-  const passwordHash = await bcrypt.hash(adminPassword, 10);
-
-  await prisma.user.upsert({
+  // 1. Seed initial Admin user only if not present
+  const adminEmail = (
+    process.env.ADMIN_DEFAULT_EMAIL || "admin@vanavedaayurveda.in"
+  )
+    .trim()
+    .toLowerCase();
+  const existingAdmin = await prisma.user.findUnique({
     where: { email: adminEmail },
-    update: {},
-    create: {
-      name: "Store Administrator",
-      email: adminEmail,
-      passwordHash,
-      role: "admin",
-      isActive: true,
-    },
   });
 
-  // 2. Seed Store Settings
+  if (!existingAdmin) {
+    const adminPassword =
+      process.env.ADMIN_DEFAULT_PASSWORD ||
+      (process.env.NODE_ENV === "production" ? "" : "Admin@123");
+    if (!adminPassword) {
+      throw new Error(
+        "ADMIN_DEFAULT_PASSWORD must be set in environment variables to seed the initial admin account."
+      );
+    }
+    const passwordHash = await bcrypt.hash(adminPassword, 12);
+    await prisma.user.create({
+      data: {
+        name: "Store Administrator",
+        email: adminEmail,
+        passwordHash,
+        role: "admin",
+        isActive: true,
+      },
+    });
+  }
+
+  // 2. Seed Store Settings (only create keys that don't exist yet)
   const defaultSettings: Record<string, string> = {
     name: process.env.NEXT_PUBLIC_STORE_NAME || "VanaVeda Ayurveda",
     tagline: "Authentic Classical Ayurvedic Formulations",
@@ -55,19 +68,23 @@ async function main() {
     });
   }
 
-  // 3. Seed ONLY the uploaded CSV catalog (replace any old demo products)
-  const csvPath = path.join(process.cwd(), "prisma", "catalog-seed.csv");
-  const buffer = fs.readFileSync(csvPath);
-  const parsed = parseCatalogBuffer(buffer, "catalog-seed.csv", "Dabur");
+  // 3. Seed 431-item CSV catalog only when database is empty (or when --force is passed)
+  const forceSeed = process.argv.includes("--force");
+  const existingCount = await prisma.product.count();
 
-  if (parsed.errors.length > 0) {
-    console.warn("Seed CSV warnings:", parsed.errors.slice(0, 5));
+  if (existingCount === 0 || forceSeed) {
+    const csvPath = path.join(process.cwd(), "prisma", "catalog-seed.csv");
+    const buffer = fs.readFileSync(csvPath);
+    const parsed = parseCatalogBuffer(buffer, "catalog-seed.csv", "Dabur");
+    const result = await commitCatalogRows(parsed.validRows, "replace");
+    console.log(
+      `Seed completed: ${result.importedCount} products across ${result.categoryCount} categories seeded.`
+    );
+  } else {
+    console.log(
+      `Catalog already contains ${existingCount} products; skipping overwrite (pass --force to re-seed).`
+    );
   }
-
-  const result = await commitCatalogRows(parsed.validRows, "replace");
-  console.log(
-    `Seed completed: ${result.importedCount} products across ${result.categoryCount} categories seeded (only seeded catalog visible).`
-  );
 }
 
 main()

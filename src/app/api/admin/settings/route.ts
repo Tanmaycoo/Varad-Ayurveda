@@ -5,8 +5,8 @@ import { requireAdminApi } from "@/lib/auth";
 import { getStoreInfo } from "@/lib/storefront-data";
 import { normalizeWhatsappNumber } from "@/lib/whatsapp";
 
-export async function GET() {
-  const { errorResponse } = await requireAdminApi();
+export async function GET(req: Request) {
+  const { errorResponse } = await requireAdminApi(req);
   if (errorResponse) return errorResponse;
 
   const settings = await getStoreInfo();
@@ -14,7 +14,7 @@ export async function GET() {
 }
 
 export async function PATCH(req: Request) {
-  const { errorResponse } = await requireAdminApi();
+  const { errorResponse } = await requireAdminApi(req);
   if (errorResponse) return errorResponse;
 
   try {

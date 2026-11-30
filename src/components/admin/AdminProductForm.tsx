@@ -685,7 +685,7 @@ export function AdminProductForm({
             <div className="space-y-4 md:col-span-2">
               <div>
                 <label className="block text-sm font-medium text-[#1F2A24]">
-                  Upload Image (JPG, PNG, WebP up to 2 MB)
+                  Upload Image (JPG, PNG, WebP up to 1 MB)
                 </label>
                 <label className="mt-1.5 inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg border border-[#2F5D3A] bg-white px-4 py-2 text-sm font-semibold text-[#2F5D3A] hover:bg-[#FAFAF7]">
                   <Upload className="h-4 w-4" />

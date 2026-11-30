@@ -473,7 +473,7 @@ export async function commitCatalogRows(
         }
       }
 
-      // Insert or update products
+      // Insert or update products (batched for fast cloud PostgreSQL round-trips)
       const usedSlugs = new Set<string>();
       if (mode === "add_or_update") {
         const existingSlugs = await tx.product.findMany({
@@ -481,6 +481,17 @@ export async function commitCatalogRows(
         });
         for (const s of existingSlugs) usedSlugs.add(s.slug);
       }
+
+      const toCreate: {
+        row: ParsedCatalogRow;
+        catId: string;
+        brandId: string;
+        imageUrl: string;
+        formSlug: string;
+        summary: string;
+        slug: string;
+        idx: number;
+      }[] = [];
 
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
@@ -533,53 +544,72 @@ export async function commitCatalogRows(
         }
         usedSlugs.add(finalSlug);
 
-        await tx.product.create({
-          data: {
-            slug: finalSlug,
-            name: row.englishName,
-            hindiName: row.hindiName,
-            categoryId: cat.id,
-            brandId,
-            form: formSlug,
-            dosageForm: row.dosageForm,
-            doshasJson: "[]",
-            concernsJson: "[]",
-            prescriptionRequired: false,
-            shortDescription: summary,
-            description: `${row.englishName}${row.hindiName ? ` (${row.hindiName})` : ""} is a classical ${row.category} formulation (${row.dosageForm}) available in ${row.packSize} pack (Material Code: ${row.materialCode}).`,
-            ingredients: `Classical ${row.category} formulation — refer to pack label or enquire on WhatsApp for full composition.`,
-            benefitsJson: JSON.stringify([
-              `Authentic ${row.category} formulation`,
-              `Pack size: ${row.packSize} (${row.dosageForm})`,
-              `Material Code: ${row.materialCode}`,
-            ]),
-            dosageUsage:
-              "Use as directed by an Ayurvedic physician (Vaidya) or per label instructions.",
-            precautions:
-              "Consult a qualified practitioner during pregnancy, lactation, or ongoing medical treatment.",
-            isBestSeller: i < 8,
-            isNewArrival: false,
-            isActive: true,
-            images: {
-              create: {
-                url: imageUrl,
-                alt: row.englishName,
-                sortOrder: 0,
-                isMain: true,
-              },
-            },
-            variants: {
-              create: {
-                sku: row.materialCode,
-                packSize: row.packSize,
-                unit: row.unit,
-                mrp: row.mrp,
-                ptr: row.ptr,
-                sortOrder: 0,
-              },
-            },
-          },
+        toCreate.push({
+          row,
+          catId: cat.id,
+          brandId,
+          imageUrl,
+          formSlug,
+          summary,
+          slug: finalSlug,
+          idx: i,
         });
+      }
+
+      const CHUNK_SIZE = 15;
+      for (let start = 0; start < toCreate.length; start += CHUNK_SIZE) {
+        const chunk = toCreate.slice(start, start + CHUNK_SIZE);
+        await Promise.all(
+          chunk.map((item) =>
+            tx.product.create({
+              data: {
+                slug: item.slug,
+                name: item.row.englishName,
+                hindiName: item.row.hindiName,
+                categoryId: item.catId,
+                brandId: item.brandId,
+                form: item.formSlug,
+                dosageForm: item.row.dosageForm,
+                doshasJson: "[]",
+                concernsJson: "[]",
+                prescriptionRequired: false,
+                shortDescription: item.summary,
+                description: `${item.row.englishName}${item.row.hindiName ? ` (${item.row.hindiName})` : ""} is a classical ${item.row.category} formulation (${item.row.dosageForm}) available in ${item.row.packSize} pack (Material Code: ${item.row.materialCode}).`,
+                ingredients: `Classical ${item.row.category} formulation — refer to pack label or enquire on WhatsApp for full composition.`,
+                benefitsJson: JSON.stringify([
+                  `Authentic ${item.row.category} formulation`,
+                  `Pack size: ${item.row.packSize} (${item.row.dosageForm})`,
+                  `Material Code: ${item.row.materialCode}`,
+                ]),
+                dosageUsage:
+                  "Use as directed by an Ayurvedic physician (Vaidya) or per label instructions.",
+                precautions:
+                  "Consult a qualified practitioner during pregnancy, lactation, or ongoing medical treatment.",
+                isBestSeller: item.idx < 8,
+                isNewArrival: false,
+                isActive: true,
+                images: {
+                  create: {
+                    url: item.imageUrl,
+                    alt: item.row.englishName,
+                    sortOrder: 0,
+                    isMain: true,
+                  },
+                },
+                variants: {
+                  create: {
+                    sku: item.row.materialCode,
+                    packSize: item.row.packSize,
+                    unit: item.row.unit,
+                    mrp: item.row.mrp,
+                    ptr: item.row.ptr,
+                    sortOrder: 0,
+                  },
+                },
+              },
+            })
+          )
+        );
       }
 
       return {

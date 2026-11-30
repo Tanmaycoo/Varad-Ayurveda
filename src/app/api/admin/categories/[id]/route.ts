@@ -2,17 +2,25 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/auth";
+import { isSafeImageUrl } from "@/lib/security";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
 export async function PATCH(req: Request, context: RouteContext) {
-  const { errorResponse } = await requireAdminApi();
+  const { errorResponse } = await requireAdminApi(req);
   if (errorResponse) return errorResponse;
 
   const { id } = await context.params;
   const body = await req.json();
+
+  if (body.image !== undefined && !isSafeImageUrl(String(body.image))) {
+    return NextResponse.json(
+      { success: false, message: "Invalid image URL." },
+      { status: 400 }
+    );
+  }
 
   try {
     const updated = await prisma.category.update({
@@ -45,8 +53,8 @@ export async function PATCH(req: Request, context: RouteContext) {
   }
 }
 
-export async function DELETE(_req: Request, context: RouteContext) {
-  const { errorResponse } = await requireAdminApi();
+export async function DELETE(req: Request, context: RouteContext) {
+  const { errorResponse } = await requireAdminApi(req);
   if (errorResponse) return errorResponse;
 
   const { id } = await context.params;

@@ -2,14 +2,15 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/auth";
+import { isSafeImageUrl } from "@/lib/security";
 import { getProductById, slugify } from "@/lib/storefront-data";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
-export async function GET(_req: Request, context: RouteContext) {
-  const { errorResponse } = await requireAdminApi();
+export async function GET(req: Request, context: RouteContext) {
+  const { errorResponse } = await requireAdminApi(req);
   if (errorResponse) return errorResponse;
 
   const { id } = await context.params;
@@ -24,7 +25,7 @@ export async function GET(_req: Request, context: RouteContext) {
 }
 
 export async function PATCH(req: Request, context: RouteContext) {
-  const { errorResponse } = await requireAdminApi();
+  const { errorResponse } = await requireAdminApi(req);
   if (errorResponse) return errorResponse;
 
   const { id } = await context.params;
@@ -183,7 +184,7 @@ export async function PATCH(req: Request, context: RouteContext) {
         sortOrder: idx,
         isMain: idx === 0,
       }))
-      .filter((img: { url: string }) => Boolean(img.url));
+      .filter((img: { url: string }) => isSafeImageUrl(img.url));
 
     if (cleanedImages.length === 0) {
       cleanedImages.push({
@@ -250,8 +251,8 @@ export async function PATCH(req: Request, context: RouteContext) {
   }
 }
 
-export async function DELETE(_req: Request, context: RouteContext) {
-  const { errorResponse } = await requireAdminApi();
+export async function DELETE(req: Request, context: RouteContext) {
+  const { errorResponse } = await requireAdminApi(req);
   if (errorResponse) return errorResponse;
 
   const { id } = await context.params;

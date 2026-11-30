@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { verifySameOrigin } from "@/lib/security";
 
 export const ADMIN_COOKIE_NAME = "vanaveda_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
@@ -14,10 +15,16 @@ interface SessionPayload {
 }
 
 function getSecret(): string {
-  return (
-    process.env.ADMIN_JWT_SECRET ||
-    "vanaveda-fallback-dev-secret-change-in-env-2026"
-  );
+  const envSecret = process.env.ADMIN_JWT_SECRET;
+  if (envSecret && envSecret.length >= 32) {
+    return envSecret;
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "ADMIN_JWT_SECRET must be set to a random string of at least 32 characters in production."
+    );
+  }
+  return "vanaveda-local-dev-only-secret-do-not-use-in-prod";
 }
 
 function base64UrlEncode(input: string | Buffer): string {
@@ -54,13 +61,20 @@ export function createSessionToken(user: {
 }
 
 export function verifySessionToken(token: string): SessionPayload | null {
+  let secret: string;
+  try {
+    secret = getSecret();
+  } catch {
+    return null;
+  }
+
   const parts = token.split(".");
   if (parts.length !== 2) return null;
   const [encodedPayload, encodedSig] = parts;
   if (!encodedPayload || !encodedSig) return null;
 
   const expectedSig = crypto
-    .createHmac("sha256", getSecret())
+    .createHmac("sha256", secret)
     .update(encodedPayload)
     .digest();
 
@@ -84,7 +98,11 @@ export function verifySessionToken(token: string): SessionPayload | null {
     const parsed = JSON.parse(
       base64UrlDecode(encodedPayload)
     ) as SessionPayload;
-    if (!parsed.userId || !parsed.exp || parsed.exp < Math.floor(Date.now() / 1000)) {
+    if (
+      !parsed.userId ||
+      !parsed.exp ||
+      parsed.exp < Math.floor(Date.now() / 1000)
+    ) {
       return null;
     }
     return parsed;
@@ -106,13 +124,24 @@ export async function getAdminSession() {
     select: { id: true, name: true, email: true, role: true, isActive: true },
   });
 
-  if (!user || !user.isActive || (user.role !== "admin" && user.role !== "staff")) {
+  if (
+    !user ||
+    !user.isActive ||
+    (user.role !== "admin" && user.role !== "staff")
+  ) {
     return null;
   }
   return user;
 }
 
-export async function requireAdminApi() {
+export async function requireAdminApi(req?: Request) {
+  if (req) {
+    const originErr = verifySameOrigin(req);
+    if (originErr) {
+      return { user: null, errorResponse: originErr };
+    }
+  }
+
   const user = await getAdminSession();
   if (!user) {
     return {
@@ -146,5 +175,6 @@ export function clearSessionCookie(response: NextResponse) {
     sameSite: "lax",
     path: "/",
     maxAge: 0,
+    secure: process.env.NODE_ENV === "production",
   });
 }

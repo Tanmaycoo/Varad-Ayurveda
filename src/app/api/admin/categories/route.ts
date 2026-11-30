@@ -2,10 +2,11 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/auth";
+import { isSafeImageUrl } from "@/lib/security";
 import { getCategories, slugify } from "@/lib/storefront-data";
 
-export async function GET() {
-  const { errorResponse } = await requireAdminApi();
+export async function GET(req: Request) {
+  const { errorResponse } = await requireAdminApi(req);
   if (errorResponse) return errorResponse;
 
   const categories = await getCategories({ includeInactive: true });
@@ -13,7 +14,7 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  const { errorResponse } = await requireAdminApi();
+  const { errorResponse } = await requireAdminApi(req);
   if (errorResponse) return errorResponse;
 
   try {
@@ -33,14 +34,17 @@ export async function POST(req: Request) {
       finalSlug = `${baseSlug}-${suffix++}`;
     }
 
+    const rawImg = String(body.image || "").trim();
+    const safeImg = isSafeImageUrl(rawImg)
+      ? rawImg
+      : "/images/products/churna-triphala.jpg";
+
     const created = await prisma.category.create({
       data: {
         name,
         slug: finalSlug,
         subtitle: String(body.subtitle || "").trim(),
-        imageUrl:
-          String(body.image || "").trim() ||
-          "/images/products/churna-triphala.jpg",
+        imageUrl: safeImg,
         sortOrder: Number(body.sortOrder) || 0,
         isActive: body.isActive !== false,
       },

@@ -3,27 +3,31 @@ import * as XLSX from "xlsx";
 import Papa from "papaparse";
 import { requireAdminApi } from "@/lib/auth";
 import { getProducts } from "@/lib/storefront-data";
+import { sanitizeSpreadsheetCell } from "@/lib/security";
 
 export async function GET(req: Request) {
-  const { errorResponse } = await requireAdminApi();
+  const { errorResponse } = await requireAdminApi(req);
   if (errorResponse) return errorResponse;
 
   const { searchParams } = new URL(req.url);
   const format = searchParams.get("format") === "csv" ? "csv" : "xlsx";
 
-  const products = await getProducts({ includeInactive: true });
+  const products = await getProducts({
+    includeInactive: true,
+    includeAdminFields: true,
+  });
   const rows = products.flatMap((p) =>
     p.variants.map((v) => ({
-      Category: p.categoryName,
-      "Material Code": v.sku,
-      "Material Description (English)": p.name,
-      "Material Description (Hindi)": p.hindiName,
-      "Pack Size": v.packSize,
-      Unit: v.unit || "",
-      "Dosage Form": p.dosageForm || p.form,
+      Category: sanitizeSpreadsheetCell(p.categoryName),
+      "Material Code": sanitizeSpreadsheetCell(v.sku),
+      "Material Description (English)": sanitizeSpreadsheetCell(p.name),
+      "Material Description (Hindi)": sanitizeSpreadsheetCell(p.hindiName),
+      "Pack Size": sanitizeSpreadsheetCell(v.packSize),
+      Unit: sanitizeSpreadsheetCell(v.unit || ""),
+      "Dosage Form": sanitizeSpreadsheetCell(p.dosageForm || p.form),
       "MRP (INR)": v.mrp ?? "",
       "PTR (INR)": v.ptr ?? "",
-      Brand: p.brand,
+      Brand: sanitizeSpreadsheetCell(p.brand),
     }))
   );
 

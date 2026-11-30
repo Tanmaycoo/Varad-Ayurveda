@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Save } from "lucide-react";
+import { KeyRound, Save } from "lucide-react";
 import type { StoreInfo } from "@/types/store";
 
 export function AdminSettingsClient({
@@ -15,6 +15,12 @@ export function AdminSettingsClient({
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState("");
   const [error, setError] = useState("");
+
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [pwdMsg, setPwdMsg] = useState("");
+  const [pwdErr, setPwdErr] = useState("");
+  const [changingPwd, setChangingPwd] = useState(false);
 
   const updateField = <K extends keyof StoreInfo>(
     key: K,
@@ -258,6 +264,101 @@ export function AdminSettingsClient({
           >
             <Save className="h-4 w-4" />
             <span>{saving ? "Saving..." : "Save Settings"}</span>
+          </button>
+        </div>
+      </form>
+
+      {/* Admin Security: Change Password */}
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setPwdErr("");
+          setPwdMsg("");
+          setChangingPwd(true);
+          try {
+            const res = await fetch("/api/admin/auth/change-password", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ currentPassword, newPassword }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+              setPwdErr(data.message || "Could not update password.");
+              return;
+            }
+            setPwdMsg(data.message || "Password updated.");
+            setCurrentPassword("");
+            setNewPassword("");
+          } catch {
+            setPwdErr("Network error while updating password.");
+          } finally {
+            setChangingPwd(false);
+          }
+        }}
+        className="space-y-4 rounded-xl border border-[#E3E6E0] bg-white p-6"
+      >
+        <div className="flex items-center gap-2">
+          <KeyRound className="h-5 w-5 text-[#2F5D3A]" />
+          <h2 className="font-serif text-xl font-semibold text-[#1F2A24]">
+            Admin Security — Change Password
+          </h2>
+        </div>
+
+        {pwdErr && (
+          <div className="rounded-lg border border-[#C62828]/30 bg-[#FFF5F5] px-4 py-2.5 text-sm text-[#C62828]">
+            {pwdErr}
+          </div>
+        )}
+        {pwdMsg && (
+          <div className="rounded-lg border border-[#2E7D32]/30 bg-[#F2F9F3] px-4 py-2.5 text-sm text-[#1F4129]">
+            {pwdMsg}
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="curr-pwd"
+              className="block text-sm font-medium text-[#1F2A24]"
+            >
+              Current Password
+            </label>
+            <input
+              id="curr-pwd"
+              type="password"
+              required
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E3E6E0] bg-[#FAFAF7] px-3.5 text-sm text-[#1F2A24] focus:border-[#2F5D3A] focus:bg-white focus:outline-none"
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="new-pwd"
+              className="block text-sm font-medium text-[#1F2A24]"
+            >
+              New Password (min 8 chars)
+            </label>
+            <input
+              id="new-pwd"
+              type="password"
+              required
+              minLength={8}
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E3E6E0] bg-[#FAFAF7] px-3.5 text-sm text-[#1F2A24] focus:border-[#2F5D3A] focus:bg-white focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            disabled={changingPwd}
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#2F5D3A] bg-white px-5 py-2 text-sm font-semibold text-[#2F5D3A] transition hover:bg-[#FAFAF7] disabled:opacity-60"
+          >
+            <KeyRound className="h-4 w-4" />
+            <span>{changingPwd ? "Updating..." : "Update Password"}</span>
           </button>
         </div>
       </form>

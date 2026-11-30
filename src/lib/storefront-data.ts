@@ -96,7 +96,11 @@ async function queryRawProducts(includeInactive: boolean) {
   });
 }
 
-export function mapDbProduct(row: DbProductWithRelations): Product {
+export function mapDbProduct(
+  row: DbProductWithRelations,
+  options?: { includeAdminFields?: boolean }
+): Product {
+  const includeAdmin = Boolean(options?.includeAdminFields);
   return {
     id: row.id,
     slug: row.slug,
@@ -127,7 +131,7 @@ export function mapDbProduct(row: DbProductWithRelations): Product {
       packSize: v.packSize,
       unit: v.unit || "",
       mrp: v.mrp,
-      ptr: v.ptr,
+      ...(includeAdmin ? { ptr: v.ptr } : {}),
     })),
     isBestSeller: row.isBestSeller,
     isNewArrival: row.isNewArrival,
@@ -137,9 +141,12 @@ export function mapDbProduct(row: DbProductWithRelations): Product {
 
 export async function getProducts(options?: {
   includeInactive?: boolean;
+  includeAdminFields?: boolean;
 }): Promise<Product[]> {
   const rows = await queryRawProducts(Boolean(options?.includeInactive));
-  return rows.map(mapDbProduct);
+  return rows.map((row) =>
+    mapDbProduct(row, { includeAdminFields: options?.includeAdminFields })
+  );
 }
 
 export interface SearchSuggestItem {
@@ -165,11 +172,11 @@ export async function searchProductSuggestions(
     where: {
       isActive: true,
       OR: [
-        { name: { contains: term } },
-        { hindiName: { contains: term } },
-        { shortDescription: { contains: term } },
-        { category: { name: { contains: term } } },
-        { variants: { some: { sku: { contains: term } } } },
+        { name: { contains: term, mode: "insensitive" } },
+        { hindiName: { contains: term, mode: "insensitive" } },
+        { shortDescription: { contains: term, mode: "insensitive" } },
+        { category: { name: { contains: term, mode: "insensitive" } } },
+        { variants: { some: { sku: { contains: term, mode: "insensitive" } } } },
       ],
     },
     take: limit,
@@ -222,7 +229,7 @@ export async function getProductById(id: string): Promise<Product | null> {
     },
   });
   if (!row) return null;
-  return mapDbProduct(row);
+  return mapDbProduct(row, { includeAdminFields: true });
 }
 
 export function getRelatedProducts(

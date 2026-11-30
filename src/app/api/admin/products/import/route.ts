@@ -6,10 +6,11 @@ import {
   parseCatalogBuffer,
 } from "@/lib/catalog-import";
 
+export const maxDuration = 60;
 const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
 
 export async function POST(req: Request) {
-  const { errorResponse } = await requireAdminApi();
+  const { errorResponse } = await requireAdminApi(req);
   if (errorResponse) return errorResponse;
 
   try {

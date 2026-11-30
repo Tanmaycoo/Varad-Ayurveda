@@ -2,13 +2,17 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdminApi } from "@/lib/auth";
+import { isSafeImageUrl } from "@/lib/security";
 import { getProducts, slugify } from "@/lib/storefront-data";
 
-export async function GET() {
-  const { errorResponse } = await requireAdminApi();
+export async function GET(req: Request) {
+  const { errorResponse } = await requireAdminApi(req);
   if (errorResponse) return errorResponse;
 
-  const products = await getProducts({ includeInactive: true });
+  const products = await getProducts({
+    includeInactive: true,
+    includeAdminFields: true,
+  });
   return NextResponse.json({ success: true, products });
 }
 
@@ -26,7 +30,7 @@ interface ImagePayload {
 }
 
 export async function POST(req: Request) {
-  const { errorResponse } = await requireAdminApi();
+  const { errorResponse } = await requireAdminApi(req);
   if (errorResponse) return errorResponse;
 
   try {
@@ -120,7 +124,7 @@ export async function POST(req: Request) {
         sortOrder: idx,
         isMain: idx === 0,
       }))
-      .filter((img) => Boolean(img.url));
+      .filter((img) => isSafeImageUrl(img.url));
 
     if (cleanedImages.length === 0) {
       cleanedImages.push({
