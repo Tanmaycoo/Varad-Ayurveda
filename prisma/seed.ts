@@ -1,12 +1,155 @@
 import fs from "node:fs";
 import path from "node:path";
-import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { prisma } from "../src/lib/prisma";
 import { commitCatalogRows, parseCatalogBuffer } from "../src/lib/catalog-import";
 
-const prisma = new PrismaClient();
+const DDL_STATEMENTS = [
+  `CREATE TABLE IF NOT EXISTS "User" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "passwordHash" TEXT NOT NULL,
+    "role" TEXT NOT NULL DEFAULT 'admin',
+    "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "User_pkey" PRIMARY KEY ("id")
+  );`,
+  `CREATE TABLE IF NOT EXISTS "Category" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "slug" TEXT NOT NULL,
+    "subtitle" TEXT NOT NULL DEFAULT '',
+    "imageUrl" TEXT NOT NULL DEFAULT '/images/products/churna-triphala.jpg',
+    "sortOrder" INTEGER NOT NULL DEFAULT 0,
+    "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "Category_pkey" PRIMARY KEY ("id")
+  );`,
+  `CREATE TABLE IF NOT EXISTS "Brand" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "slug" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "Brand_pkey" PRIMARY KEY ("id")
+  );`,
+  `CREATE TABLE IF NOT EXISTS "Product" (
+    "id" TEXT NOT NULL,
+    "slug" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "hindiName" TEXT NOT NULL DEFAULT '',
+    "categoryId" TEXT NOT NULL,
+    "brandId" TEXT NOT NULL,
+    "form" TEXT NOT NULL DEFAULT 'other',
+    "dosageForm" TEXT NOT NULL DEFAULT '',
+    "doshasJson" TEXT NOT NULL DEFAULT '[]',
+    "concernsJson" TEXT NOT NULL DEFAULT '[]',
+    "prescriptionRequired" BOOLEAN NOT NULL DEFAULT false,
+    "shortDescription" TEXT NOT NULL DEFAULT '',
+    "description" TEXT NOT NULL DEFAULT '',
+    "ingredients" TEXT NOT NULL DEFAULT '',
+    "benefitsJson" TEXT NOT NULL DEFAULT '[]',
+    "dosageUsage" TEXT NOT NULL DEFAULT '',
+    "precautions" TEXT NOT NULL DEFAULT '',
+    "isBestSeller" BOOLEAN NOT NULL DEFAULT false,
+    "isNewArrival" BOOLEAN NOT NULL DEFAULT false,
+    "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "Product_pkey" PRIMARY KEY ("id")
+  );`,
+  `CREATE TABLE IF NOT EXISTS "ProductImage" (
+    "id" TEXT NOT NULL,
+    "productId" TEXT NOT NULL,
+    "url" TEXT NOT NULL,
+    "alt" TEXT NOT NULL DEFAULT '',
+    "sortOrder" INTEGER NOT NULL DEFAULT 0,
+    "isMain" BOOLEAN NOT NULL DEFAULT false,
+    CONSTRAINT "ProductImage_pkey" PRIMARY KEY ("id")
+  );`,
+  `CREATE TABLE IF NOT EXISTS "ProductVariant" (
+    "id" TEXT NOT NULL,
+    "productId" TEXT NOT NULL,
+    "sku" TEXT NOT NULL,
+    "packSize" TEXT NOT NULL,
+    "unit" TEXT NOT NULL DEFAULT '',
+    "mrp" DOUBLE PRECISION,
+    "ptr" DOUBLE PRECISION,
+    "sortOrder" INTEGER NOT NULL DEFAULT 0,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "ProductVariant_pkey" PRIMARY KEY ("id")
+  );`,
+  `CREATE TABLE IF NOT EXISTS "StoreSetting" (
+    "key" TEXT NOT NULL,
+    "value" TEXT NOT NULL,
+    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "StoreSetting_pkey" PRIMARY KEY ("key")
+  );`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "User_email_key" ON "User"("email");`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "Category_slug_key" ON "Category"("slug");`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "Brand_name_key" ON "Brand"("name");`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "Brand_slug_key" ON "Brand"("slug");`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "Product_slug_key" ON "Product"("slug");`,
+  `CREATE INDEX IF NOT EXISTS "Product_categoryId_idx" ON "Product"("categoryId");`,
+  `CREATE INDEX IF NOT EXISTS "Product_isActive_idx" ON "Product"("isActive");`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "ProductVariant_sku_key" ON "ProductVariant"("sku");`,
+  `DO $$ BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'Product_categoryId_fkey') THEN
+      ALTER TABLE "Product" ADD CONSTRAINT "Product_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "Category"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'Product_brandId_fkey') THEN
+      ALTER TABLE "Product" ADD CONSTRAINT "Product_brandId_fkey" FOREIGN KEY ("brandId") REFERENCES "Brand"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'ProductImage_productId_fkey') THEN
+      ALTER TABLE "ProductImage" ADD CONSTRAINT "ProductImage_productId_fkey" FOREIGN KEY ("productId") REFERENCES "Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'ProductVariant_productId_fkey') THEN
+      ALTER TABLE "ProductVariant" ADD CONSTRAINT "ProductVariant_productId_fkey" FOREIGN KEY ("productId") REFERENCES "Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+    END IF;
+  END $$;`,
+];
+
+async function ensureSchemaReady() {
+  const check = await prisma.$queryRawUnsafe<{ reg: string | null }[]>(
+    `SELECT to_regclass('public."Product"')::text AS reg`
+  );
+  if (check[0]?.reg) {
+    return;
+  }
+
+  console.log("Creating PostgreSQL schema tables...");
+  for (const sql of DDL_STATEMENTS) {
+    await prisma.$executeRawUnsafe(sql);
+  }
+}
+
+async function runWithRetry<T>(fn: () => Promise<T>, attempts = 3): Promise<T> {
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      return await fn();
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      const isPoolBusy =
+        msg.includes("EMAXCONNSESSION") || msg.includes("max clients reached");
+      if (!isPoolBusy || i === attempts) {
+        throw err;
+      }
+      console.warn(
+        `Database connection pool busy (attempt ${i}/${attempts}); retrying in ${i * 3}s...`
+      );
+      await new Promise((r) => setTimeout(r, i * 3000));
+    }
+  }
+  throw new Error("Unreachable");
+}
 
 async function main() {
+  await runWithRetry(() => ensureSchemaReady());
+
   // 1. Seed initial Admin user only if not present
   const adminEmail = (
     process.env.ADMIN_DEFAULT_EMAIL || "admin@vanavedaayurveda.in"
@@ -38,7 +181,7 @@ async function main() {
     });
   }
 
-  // 2. Seed Store Settings (only create keys that don't exist yet)
+  // 2. Seed Store Settings (1 query, skip existing keys)
   const defaultSettings: Record<string, string> = {
     name: process.env.NEXT_PUBLIC_STORE_NAME || "VanaVeda Ayurveda",
     tagline: "Authentic Classical Ayurvedic Formulations",
