@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import Papa from "papaparse";
 import * as XLSX from "xlsx";
 import { prisma } from "@/lib/prisma";
@@ -412,85 +413,153 @@ export async function commitCatalogRows(
         await tx.category.deleteMany();
       }
 
-      // Prepare unique categories in sheet order
-      const categoryCache = new Map<string, { id: string; slug: string; imageUrl: string }>();
-      let catSort = 1;
+      // 1. Bulk-prepare unique categories
+      const categoryCache = new Map<
+        string,
+        { id: string; slug: string; imageUrl: string }
+      >();
+      const existingCats = await tx.category.findMany();
+      for (const c of existingCats) {
+        categoryCache.set(c.name.toUpperCase(), {
+          id: c.id,
+          slug: c.slug,
+          imageUrl: c.imageUrl,
+        });
+      }
 
-      if (mode === "add_or_update") {
-        const existingCats = await tx.category.findMany();
-        for (const c of existingCats) {
+      let catSort = existingCats.length + 1;
+      const catsToCreate: {
+        name: string;
+        slug: string;
+        subtitle: string;
+        imageUrl: string;
+        sortOrder: number;
+        isActive: boolean;
+      }[] = [];
+      const seenCatKeys = new Set<string>(categoryCache.keys());
+
+      for (const row of rows) {
+        const key = row.category.toUpperCase();
+        if (!seenCatKeys.has(key)) {
+          seenCatKeys.add(key);
+          const slug = slugify(row.category) || `category-${catSort}`;
+          catsToCreate.push({
+            name: row.category,
+            slug,
+            subtitle: inferCategorySubtitle(row.category),
+            imageUrl: inferCategoryImage(row.category, row.dosageForm),
+            sortOrder: catSort++,
+            isActive: true,
+          });
+        }
+      }
+
+      if (catsToCreate.length > 0) {
+        await tx.category.createMany({
+          data: catsToCreate,
+          skipDuplicates: true,
+        });
+        const allCats = await tx.category.findMany();
+        for (const c of allCats) {
           categoryCache.set(c.name.toUpperCase(), {
             id: c.id,
             slug: c.slug,
             imageUrl: c.imageUrl,
           });
         }
-        catSort = existingCats.length + 1;
       }
 
-      for (const row of rows) {
-        const key = row.category.toUpperCase();
-        if (!categoryCache.has(key)) {
-          const slug = slugify(row.category) || `category-${catSort}`;
-          const imageUrl = inferCategoryImage(row.category, row.dosageForm);
-          const createdCat = await tx.category.upsert({
-            where: { slug },
-            update: { isActive: true },
-            create: {
-              name: row.category,
-              slug,
-              subtitle: inferCategorySubtitle(row.category),
-              imageUrl,
-              sortOrder: catSort++,
-              isActive: true,
-            },
-          });
-          categoryCache.set(key, {
-            id: createdCat.id,
-            slug: createdCat.slug,
-            imageUrl: createdCat.imageUrl,
-          });
-        }
-      }
-
-      // Prepare brands
+      // 2. Bulk-prepare unique brands
       const brandCache = new Map<string, string>();
       const existingBrands = await tx.brand.findMany();
       for (const b of existingBrands) {
         brandCache.set(b.name.toUpperCase(), b.id);
       }
 
+      const seenBrandKeys = new Set<string>(brandCache.keys());
+      const brandsToCreate: { name: string; slug: string }[] = [];
       for (const row of rows) {
         const bKey = row.brand.toUpperCase();
-        if (!brandCache.has(bKey)) {
-          const bSlug = slugify(row.brand) || `brand-${Date.now()}`;
-          const createdBrand = await tx.brand.upsert({
-            where: { name: row.brand },
-            update: {},
-            create: { name: row.brand, slug: bSlug },
+        if (!seenBrandKeys.has(bKey)) {
+          seenBrandKeys.add(bKey);
+          brandsToCreate.push({
+            name: row.brand,
+            slug: slugify(row.brand) || `brand-${Date.now()}`,
           });
-          brandCache.set(bKey, createdBrand.id);
         }
       }
 
-      // Insert or update products (batched for fast cloud PostgreSQL round-trips)
-      const usedSlugs = new Set<string>();
-      if (mode === "add_or_update") {
-        const existingSlugs = await tx.product.findMany({
-          select: { slug: true },
+      if (brandsToCreate.length > 0) {
+        await tx.brand.createMany({
+          data: brandsToCreate,
+          skipDuplicates: true,
         });
-        for (const s of existingSlugs) usedSlugs.add(s.slug);
+        const allBrands = await tx.brand.findMany();
+        for (const b of allBrands) {
+          brandCache.set(b.name.toUpperCase(), b.id);
+        }
       }
 
-      const toCreate: {
-        row: ParsedCatalogRow;
-        catId: string;
-        brandId: string;
-        imageUrl: string;
-        formSlug: string;
-        summary: string;
+      // 3. Separate updates (add_or_update mode) vs bulk creates
+      const usedSlugs = new Set<string>();
+      const existingVariantBySku = new Map<
+        string,
+        { id: string; productId: string }
+      >();
+
+      if (mode === "add_or_update") {
+        const [existingSlugs, existingVariants] = await Promise.all([
+          tx.product.findMany({ select: { slug: true } }),
+          tx.productVariant.findMany({
+            where: { sku: { in: rows.map((r) => r.materialCode) } },
+            select: { id: true, sku: true, productId: true },
+          }),
+        ]);
+        for (const s of existingSlugs) usedSlugs.add(s.slug);
+        for (const v of existingVariants) {
+          existingVariantBySku.set(v.sku, { id: v.id, productId: v.productId });
+        }
+      }
+
+      const productRows: {
+        id: string;
         slug: string;
-        idx: number;
+        name: string;
+        hindiName: string;
+        categoryId: string;
+        brandId: string;
+        form: string;
+        dosageForm: string;
+        doshasJson: string;
+        concernsJson: string;
+        prescriptionRequired: boolean;
+        shortDescription: string;
+        description: string;
+        ingredients: string;
+        benefitsJson: string;
+        dosageUsage: string;
+        precautions: string;
+        isBestSeller: boolean;
+        isNewArrival: boolean;
+        isActive: boolean;
+      }[] = [];
+
+      const imageRows: {
+        productId: string;
+        url: string;
+        alt: string;
+        sortOrder: number;
+        isMain: boolean;
+      }[] = [];
+
+      const variantRows: {
+        productId: string;
+        sku: string;
+        packSize: string;
+        unit: string;
+        mrp: number | null;
+        ptr: number | null;
+        sortOrder: number;
       }[] = [];
 
       for (let i = 0; i < rows.length; i++) {
@@ -501,36 +570,31 @@ export async function commitCatalogRows(
         const formSlug = slugify(row.dosageForm) || "other";
         const summary = buildDescriptionFromRow(row);
 
-        if (mode === "add_or_update") {
-          const existingVariant = await tx.productVariant.findUnique({
-            where: { sku: row.materialCode },
-            include: { product: true },
+        const existingVariant = existingVariantBySku.get(row.materialCode);
+        if (mode === "add_or_update" && existingVariant) {
+          await tx.product.update({
+            where: { id: existingVariant.productId },
+            data: {
+              name: row.englishName,
+              hindiName: row.hindiName,
+              categoryId: cat.id,
+              brandId,
+              form: formSlug,
+              dosageForm: row.dosageForm,
+              shortDescription: summary,
+              isActive: true,
+            },
           });
-          if (existingVariant) {
-            await tx.product.update({
-              where: { id: existingVariant.productId },
-              data: {
-                name: row.englishName,
-                hindiName: row.hindiName,
-                categoryId: cat.id,
-                brandId,
-                form: formSlug,
-                dosageForm: row.dosageForm,
-                shortDescription: summary,
-                isActive: true,
-              },
-            });
-            await tx.productVariant.update({
-              where: { id: existingVariant.id },
-              data: {
-                packSize: row.packSize,
-                unit: row.unit,
-                mrp: row.mrp,
-                ptr: row.ptr,
-              },
-            });
-            continue;
-          }
+          await tx.productVariant.update({
+            where: { id: existingVariant.id },
+            data: {
+              packSize: row.packSize,
+              unit: row.unit,
+              mrp: row.mrp,
+              ptr: row.ptr,
+            },
+          });
+          continue;
         }
 
         const baseSlug =
@@ -544,72 +608,67 @@ export async function commitCatalogRows(
         }
         usedSlugs.add(finalSlug);
 
-        toCreate.push({
-          row,
-          catId: cat.id,
-          brandId,
-          imageUrl,
-          formSlug,
-          summary,
+        const productId = crypto.randomUUID();
+        productRows.push({
+          id: productId,
           slug: finalSlug,
-          idx: i,
+          name: row.englishName,
+          hindiName: row.hindiName,
+          categoryId: cat.id,
+          brandId,
+          form: formSlug,
+          dosageForm: row.dosageForm,
+          doshasJson: "[]",
+          concernsJson: "[]",
+          prescriptionRequired: false,
+          shortDescription: summary,
+          description: `${row.englishName}${row.hindiName ? ` (${row.hindiName})` : ""} is a classical ${row.category} formulation (${row.dosageForm}) available in ${row.packSize} pack (Material Code: ${row.materialCode}).`,
+          ingredients: `Classical ${row.category} formulation — refer to pack label or enquire on WhatsApp for full composition.`,
+          benefitsJson: JSON.stringify([
+            `Authentic ${row.category} formulation`,
+            `Pack size: ${row.packSize} (${row.dosageForm})`,
+            `Material Code: ${row.materialCode}`,
+          ]),
+          dosageUsage:
+            "Use as directed by an Ayurvedic physician (Vaidya) or per label instructions.",
+          precautions:
+            "Consult a qualified practitioner during pregnancy, lactation, or ongoing medical treatment.",
+          isBestSeller: i < 8,
+          isNewArrival: false,
+          isActive: true,
+        });
+
+        imageRows.push({
+          productId,
+          url: imageUrl,
+          alt: row.englishName,
+          sortOrder: 0,
+          isMain: true,
+        });
+
+        variantRows.push({
+          productId,
+          sku: row.materialCode,
+          packSize: row.packSize,
+          unit: row.unit,
+          mrp: row.mrp,
+          ptr: row.ptr,
+          sortOrder: 0,
         });
       }
 
-      const CHUNK_SIZE = 15;
-      for (let start = 0; start < toCreate.length; start += CHUNK_SIZE) {
-        const chunk = toCreate.slice(start, start + CHUNK_SIZE);
-        await Promise.all(
-          chunk.map((item) =>
-            tx.product.create({
-              data: {
-                slug: item.slug,
-                name: item.row.englishName,
-                hindiName: item.row.hindiName,
-                categoryId: item.catId,
-                brandId: item.brandId,
-                form: item.formSlug,
-                dosageForm: item.row.dosageForm,
-                doshasJson: "[]",
-                concernsJson: "[]",
-                prescriptionRequired: false,
-                shortDescription: item.summary,
-                description: `${item.row.englishName}${item.row.hindiName ? ` (${item.row.hindiName})` : ""} is a classical ${item.row.category} formulation (${item.row.dosageForm}) available in ${item.row.packSize} pack (Material Code: ${item.row.materialCode}).`,
-                ingredients: `Classical ${item.row.category} formulation — refer to pack label or enquire on WhatsApp for full composition.`,
-                benefitsJson: JSON.stringify([
-                  `Authentic ${item.row.category} formulation`,
-                  `Pack size: ${item.row.packSize} (${item.row.dosageForm})`,
-                  `Material Code: ${item.row.materialCode}`,
-                ]),
-                dosageUsage:
-                  "Use as directed by an Ayurvedic physician (Vaidya) or per label instructions.",
-                precautions:
-                  "Consult a qualified practitioner during pregnancy, lactation, or ongoing medical treatment.",
-                isBestSeller: item.idx < 8,
-                isNewArrival: false,
-                isActive: true,
-                images: {
-                  create: {
-                    url: item.imageUrl,
-                    alt: item.row.englishName,
-                    sortOrder: 0,
-                    isMain: true,
-                  },
-                },
-                variants: {
-                  create: {
-                    sku: item.row.materialCode,
-                    packSize: item.row.packSize,
-                    unit: item.row.unit,
-                    mrp: item.row.mrp,
-                    ptr: item.row.ptr,
-                    sortOrder: 0,
-                  },
-                },
-              },
-            })
-          )
-        );
+      // 4. Bulk insert products, images, and variants in 3 fast batches
+      const BATCH_SIZE = 500;
+      for (let s = 0; s < productRows.length; s += BATCH_SIZE) {
+        await tx.product.createMany({
+          data: productRows.slice(s, s + BATCH_SIZE),
+        });
+        await tx.productImage.createMany({
+          data: imageRows.slice(s, s + BATCH_SIZE),
+        });
+        await tx.productVariant.createMany({
+          data: variantRows.slice(s, s + BATCH_SIZE),
+        });
       }
 
       return {
@@ -617,6 +676,6 @@ export async function commitCatalogRows(
         categoryCount: categoryCache.size,
       };
     },
-    { maxWait: 20000, timeout: 120000 }
+    { maxWait: 20000, timeout: 60000 }
   );
 }

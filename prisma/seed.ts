@@ -60,13 +60,13 @@ async function main() {
     showMrp: "true",
   };
 
-  for (const [key, value] of Object.entries(defaultSettings)) {
-    await prisma.storeSetting.upsert({
-      where: { key },
-      update: {},
-      create: { key, value },
-    });
-  }
+  await prisma.storeSetting.createMany({
+    data: Object.entries(defaultSettings).map(([key, value]) => ({
+      key,
+      value,
+    })),
+    skipDuplicates: true,
+  });
 
   // 3. Seed 431-item CSV catalog only when database is empty (or when --force is passed)
   const forceSeed = process.argv.includes("--force");
