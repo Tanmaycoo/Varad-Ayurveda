@@ -18,22 +18,33 @@ import {
 } from "@/lib/storefront-data";
 import { buildGeneralEnquiryUrl } from "@/lib/whatsapp";
 import { ProductCard } from "@/components/ProductCard";
+import { getServerLang } from "@/lib/i18n-server";
+import {
+  getDictionary,
+  localizeStoreInfo,
+  translateCategoryName,
+} from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [storeInfo, categories, products] = await Promise.all([
+  const [rawStoreInfo, categories, products, lang] = await Promise.all([
     getStoreInfo(),
     getCategories(),
     getProducts(),
+    getServerLang(),
   ]);
+
+  const storeInfo = localizeStoreInfo(rawStoreInfo, lang);
+  const t = getDictionary(lang);
 
   const signatureProducts = products.filter((p) => p.isBestSeller).slice(0, 8);
   const featuredList =
     signatureProducts.length > 0 ? signatureProducts : products.slice(0, 8);
   const whatsappUrl = buildGeneralEnquiryUrl(
     storeInfo.whatsappNumber,
-    storeInfo.name
+    storeInfo.name,
+    lang
   );
 
   return (
@@ -66,7 +77,7 @@ export default async function HomePage() {
                   href="/shop"
                   className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#2F5D3A] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1F4129]"
                 >
-                  <span>Browse All {products.length} Products</span>
+                  <span>{t.home.browseAllCount(products.length)}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
@@ -76,7 +87,7 @@ export default async function HomePage() {
                   className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#2F5D3A]/30 bg-white/90 px-5 py-3 text-sm font-semibold text-[#1F2A24] transition hover:border-[#2F5D3A] hover:bg-white"
                 >
                   <MessageCircle className="h-4 w-4 text-[#2F5D3A]" />
-                  <span>Enquire on WhatsApp</span>
+                  <span>{t.common.enquireWhatsapp}</span>
                 </a>
               </div>
             </div>
@@ -89,45 +100,48 @@ export default async function HomePage() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="font-serif text-3xl font-bold text-[#1F2A24]">
-              Classical Categories ({categories.length})
+              {t.home.categoriesTitle} ({categories.length})
             </h2>
             <p className="mt-1 text-sm text-[#6B756F]">
-              Explore our complete Ayurvedic range organized by traditional section
+              {t.home.categoriesSubtitle}
             </p>
           </div>
           <Link
             href="/shop"
             className="inline-flex items-center gap-1 text-sm font-semibold text-[#2F5D3A] hover:underline"
           >
-            <span>View all products</span>
+            <span>{t.home.viewAllCategories}</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {categories.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/category/${cat.slug}`}
-              className="group flex items-center gap-3 rounded-lg border border-[#E3E6E0] bg-white p-3 transition hover:border-[#2F5D3A] hover:shadow-sm"
-            >
-              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[#E3E6E0] bg-[#FAFAF7]">
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  className="h-full w-full object-cover transition group-hover:scale-105"
-                />
-              </div>
-              <div className="min-w-0">
-                <span className="block truncate text-xs font-bold text-[#1F2A24] group-hover:text-[#2F5D3A]">
-                  {cat.name}
-                </span>
-                <span className="mt-0.5 block text-[11px] text-[#6B756F]">
-                  {cat.productCount ?? 0} items
-                </span>
-              </div>
-            </Link>
-          ))}
+          {categories.map((cat) => {
+            const catLabel = translateCategoryName(cat.name, cat.slug, lang);
+            return (
+              <Link
+                key={cat.slug}
+                href={`/category/${cat.slug}`}
+                className="group flex items-center gap-3 rounded-lg border border-[#E3E6E0] bg-white p-3 transition hover:border-[#2F5D3A] hover:shadow-sm"
+              >
+                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[#E3E6E0] bg-[#FAFAF7]">
+                  <img
+                    src={cat.image}
+                    alt={catLabel}
+                    className="h-full w-full object-cover transition group-hover:scale-105"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <span className="block truncate text-xs font-bold text-[#1F2A24] group-hover:text-[#2F5D3A]">
+                    {catLabel}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] text-[#6B756F]">
+                    {cat.productCount ?? 0} {t.common.formulations}
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -136,17 +150,21 @@ export default async function HomePage() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="font-serif text-3xl font-bold text-[#1F2A24]">
-              Featured Formulations
+              {t.home.featuredTitle}
             </h2>
             <p className="mt-1 text-sm text-[#6B756F]">
-              Classical remedies available at our dispensary with English & Hindi labels
+              {t.home.featuredSubtitle}
             </p>
           </div>
           <Link
             href="/shop"
             className="inline-flex items-center gap-1 text-sm font-semibold text-[#2F5D3A] hover:underline"
           >
-            <span>View all {products.length}</span>
+            <span>
+              {lang === "mr"
+                ? `सर्व ${products.length} पहा`
+                : `View all ${products.length}`}
+            </span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -172,10 +190,10 @@ export default async function HomePage() {
               </div>
               <div>
                 <h3 className="font-semibold text-[#1F2A24]">
-                  Authentic Samhita Texts
+                  {t.home.highlights[0].title}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#6B756F]">
-                  Classical churnas, asavas, bhasmas, tailas, and rasayanas.
+                  {t.home.highlights[0].subtitle}
                 </p>
               </div>
             </div>
@@ -186,10 +204,10 @@ export default async function HomePage() {
               </div>
               <div>
                 <h3 className="font-semibold text-[#1F2A24]">
-                  AYUSH Licensed Store
+                  {t.home.highlights[1].title}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#6B756F]">
-                  Dispensed from our licensed herbal pharmacy with clear material codes.
+                  {t.home.highlights[1].subtitle}
                 </p>
               </div>
             </div>
@@ -200,10 +218,10 @@ export default async function HomePage() {
               </div>
               <div>
                 <h3 className="font-semibold text-[#1F2A24]">
-                  Bilingual Catalog
+                  {t.home.pillars[1].title}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#6B756F]">
-                  Searchable in both English and Hindi with pack sizes & MRP reference.
+                  {t.home.pillars[1].description}
                 </p>
               </div>
             </div>
@@ -214,10 +232,10 @@ export default async function HomePage() {
               </div>
               <div>
                 <h3 className="font-semibold text-[#1F2A24]">
-                  Direct WhatsApp Enquiry
+                  {t.home.highlights[2].title}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#6B756F]">
-                  Connect directly with our dispensary team for guidance or availability.
+                  {t.home.highlights[2].subtitle}
                 </p>
               </div>
             </div>
@@ -231,13 +249,13 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-[#C8963E]">
-                Visit Our Store or Connect Directly
+                {t.home.visitEyebrow}
               </span>
               <h2 className="mt-3 font-serif text-3xl font-bold">
-                Have Questions About a Formulation?
+                {t.home.visitTitle}
               </h2>
               <p className="mt-2 text-sm text-white/85 sm:text-base">
-                Browse our complete catalog online and reach out on WhatsApp or visit {storeInfo.name} in person.
+                {t.home.visitSubtitle}
               </p>
 
               <div className="mt-5 grid grid-cols-1 gap-3 text-sm text-white/90 sm:grid-cols-2">
@@ -260,14 +278,16 @@ export default async function HomePage() {
                 className="flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#C8963E] px-5 py-3 text-sm font-bold text-[#1F2A24] transition hover:opacity-95"
               >
                 <MessageCircle className="h-4 w-4" />
-                <span>Enquire on WhatsApp</span>
+                <span>{t.common.enquireWhatsapp}</span>
               </a>
               <a
                 href={`tel:${storeInfo.phone.replace(/\s+/g, "")}`}
                 className="flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
               >
                 <Phone className="h-4 w-4" />
-                <span>Call {storeInfo.phone}</span>
+                <span>
+                  {t.common.callStore} ({storeInfo.phone})
+                </span>
               </a>
             </div>
           </div>

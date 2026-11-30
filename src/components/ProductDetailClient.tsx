@@ -12,10 +12,16 @@ import {
   X,
   ZoomIn,
 } from "lucide-react";
-import { DOSHA_LABELS, formatFormLabel } from "@/lib/catalog";
 import { buildProductEnquiryUrl, formatINR } from "@/lib/whatsapp";
 import type { Product, StoreInfo } from "@/types/store";
 import { ProductCard } from "@/components/ProductCard";
+import { useLanguage } from "@/context/LanguageContext";
+import {
+  localizeStoreInfo,
+  translateCategoryName,
+  translateDoshaLabel,
+  translateFormLabel,
+} from "@/lib/i18n";
 
 type DetailTab =
   | "description"
@@ -35,6 +41,8 @@ export function ProductDetailClient({
   relatedProducts,
   storeInfo,
 }: ProductDetailClientProps) {
+  const { lang, t } = useLanguage();
+  const localizedStore = localizeStoreInfo(storeInfo, lang);
   const [selectedVariantId, setSelectedVariantId] = useState(
     product.variants[0]?.id ?? ""
   );
@@ -47,20 +55,34 @@ export function ProductDetailClient({
     product.variants[0];
   const activeImage = product.images[activeImageIdx] ?? product.images[0];
 
+  const displayCategory = translateCategoryName(
+    product.categoryName,
+    product.categorySlug,
+    lang
+  );
+  const displayForm = translateFormLabel(
+    product.dosageForm || product.form,
+    lang
+  );
+
   const enquiryUrl = buildProductEnquiryUrl({
-    whatsappNumber: storeInfo.whatsappNumber,
-    storeName: storeInfo.name,
-    productName: product.name,
+    whatsappNumber: localizedStore.whatsappNumber,
+    storeName: localizedStore.name,
+    productName:
+      lang === "mr" && product.hindiName
+        ? `${product.hindiName} (${product.name})`
+        : product.name,
     packSize: activeVariant?.packSize,
     sku: activeVariant?.sku,
+    lang,
   });
 
   const tabs: { id: DetailTab; label: string }[] = [
-    { id: "description", label: "Description" },
-    { id: "ingredients", label: "Ingredients" },
-    { id: "benefits", label: "Benefits" },
-    { id: "dosage", label: "Dosage & Usage" },
-    { id: "precautions", label: "Precautions" },
+    { id: "description", label: t.product.tabs.description },
+    { id: "ingredients", label: t.product.tabs.ingredients },
+    { id: "benefits", label: t.product.tabs.benefits },
+    { id: "dosage", label: t.product.tabs.dosage },
+    { id: "precautions", label: t.product.tabs.precautions },
   ];
 
   return (
@@ -68,17 +90,19 @@ export function ProductDetailClient({
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="text-xs text-[#6B756F]">
         <Link href="/" className="hover:text-[#2F5D3A]">
-          Home
+          {t.common.home}
         </Link>
         <span className="mx-2">/</span>
         <Link
           href={`/category/${product.categorySlug}`}
           className="hover:text-[#2F5D3A]"
         >
-          {product.categoryName}
+          {displayCategory}
         </Link>
         <span className="mx-2">/</span>
-        <span className="text-[#1F2A24]">{product.name}</span>
+        <span className="text-[#1F2A24]">
+          {lang === "mr" && product.hindiName ? product.hindiName : product.name}
+        </span>
       </nav>
 
       {/* Main Two-Column Showcase */}
@@ -133,26 +157,34 @@ export function ProductDetailClient({
             </span>
             <span className="text-[#E3E6E0]">•</span>
             <span className="rounded-full bg-[#FAFAF7] px-2.5 py-0.5 font-medium text-[#1F2A24] ring-1 ring-[#E3E6E0]">
-              {formatFormLabel(product.dosageForm || product.form)}
+              {displayForm}
             </span>
             {product.doshas.map((d) => (
               <span
                 key={d}
                 className="rounded-full bg-[#2F5D3A]/10 px-2.5 py-0.5 font-medium text-[#2F5D3A]"
               >
-                {DOSHA_LABELS[d]}
+                {translateDoshaLabel(d, lang)}
               </span>
             ))}
           </div>
 
           <h1 className="mt-2 font-serif text-3xl font-bold leading-tight text-[#1F2A24] sm:text-4xl">
-            {product.name}
+            {lang === "mr" && product.hindiName
+              ? product.hindiName
+              : product.name}
           </h1>
 
-          {product.hindiName && (
+          {lang === "mr" ? (
             <p className="mt-1 text-lg font-medium text-[#2F5D3A]">
-              {product.hindiName}
+              {product.name}
             </p>
+          ) : (
+            product.hindiName && (
+              <p className="mt-1 text-lg font-medium text-[#2F5D3A]">
+                {product.hindiName}
+              </p>
+            )
           )}
 
           <p className="mt-3 text-sm leading-relaxed text-[#6B756F] sm:text-base">
@@ -160,18 +192,18 @@ export function ProductDetailClient({
           </p>
 
           {/* Optional Reference MRP */}
-          {storeInfo.showMrp &&
+          {localizedStore.showMrp &&
             activeVariant?.mrp !== null &&
             activeVariant?.mrp !== undefined && (
               <div className="mt-5 flex flex-wrap items-baseline gap-3 border-y border-[#E3E6E0] py-4">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#6B756F]">
-                  MRP (INR)
+                  {t.product.referenceMrpLabel}
                 </span>
                 <span className="text-2xl font-bold text-[#1F2A24]">
                   {formatINR(activeVariant.mrp)}
                 </span>
                 <span className="text-xs text-[#6B756F]">
-                  (Inclusive of all taxes)
+                  {t.product.mrpNote}
                 </span>
               </div>
             )}
@@ -181,11 +213,11 @@ export function ProductDetailClient({
             <div className="mt-5">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold text-[#1F2A24]">
-                  Pack Size: {activeVariant?.packSize}
+                  {t.common.packSize}: {activeVariant?.packSize}
                 </span>
                 {activeVariant?.sku && (
                   <span className="font-mono text-xs text-[#6B756F]">
-                    Material Code: {activeVariant.sku}
+                    {t.product.materialCodeLabel}: {activeVariant.sku}
                   </span>
                 )}
               </div>
@@ -205,7 +237,7 @@ export function ProductDetailClient({
                       }`}
                     >
                       <span>{variant.packSize}</span>
-                      {storeInfo.showMrp && variant.mrp !== null && (
+                      {localizedStore.showMrp && variant.mrp !== null && (
                         <span className="ml-1.5 text-xs opacity-85">
                           ({formatINR(variant.mrp)})
                         </span>
@@ -223,22 +255,37 @@ export function ProductDetailClient({
               <p className="flex items-start gap-2 text-xs font-medium text-[#9A5B00]">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#E08A00]" />
                 <span>
-                  Practitioner advice recommended — consult our Vaidya or share your prescription on WhatsApp when enquiring.
+                  {lang === "mr"
+                    ? "वैद्यांचा सल्ला आवश्यक — चौकशी करताना आमच्या वैद्यांशी सल्लामसलत करा किंवा WhatsApp वर प्रिस्क्रिप्शन पाठवा."
+                    : "Practitioner advice recommended — consult our Vaidya or share your prescription on WhatsApp when enquiring."}
                 </span>
               </p>
             ) : (
               <p className="flex items-center gap-2 text-xs text-[#2E7D32]">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
-                <span>
-                  Classical Ayurvedic formulation. Enquire on WhatsApp for store availability.
-                </span>
+                <span>{t.product.guidanceBody}</span>
               </p>
             )}
 
             <div className="flex items-start gap-2 border-t border-[#E3E6E0] pt-2.5 text-xs text-[#6B756F]">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2F5D3A]" />
               <span>
-                Available at <strong className="text-[#1F2A24]">{storeInfo.name}</strong> ({storeInfo.hours}).
+                {lang === "mr" ? (
+                  <>
+                    <strong className="text-[#1F2A24]">
+                      {localizedStore.name}
+                    </strong>{" "}
+                    ({localizedStore.address} • {localizedStore.hours}) येथे उपलब्ध.
+                  </>
+                ) : (
+                  <>
+                    Available at{" "}
+                    <strong className="text-[#1F2A24]">
+                      {localizedStore.name}
+                    </strong>{" "}
+                    ({localizedStore.address} • {localizedStore.hours}).
+                  </>
+                )}
               </span>
             </div>
           </div>
@@ -252,15 +299,17 @@ export function ProductDetailClient({
               className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#2F5D3A] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1F4129]"
             >
               <MessageCircle className="h-4 w-4" />
-              <span>Enquire on WhatsApp</span>
+              <span>{t.common.enquireWhatsapp}</span>
             </a>
 
             <a
-              href={`tel:${storeInfo.phone.replace(/\s+/g, "")}`}
+              href={`tel:${localizedStore.phone.replace(/\s+/g, "")}`}
               className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-lg border border-[#2F5D3A] bg-white px-5 py-3 text-sm font-semibold text-[#2F5D3A] transition hover:bg-[#FAFAF7]"
             >
               <Phone className="h-4 w-4" />
-              <span>Call Store ({storeInfo.phone})</span>
+              <span>
+                {t.common.callStore} ({localizedStore.phone})
+              </span>
             </a>
           </div>
         </div>
@@ -299,7 +348,7 @@ export function ProductDetailClient({
             <p>{product.description || product.shortDescription}</p>
           )}
           {activeTab === "ingredients" && (
-            <p>{product.ingredients || "Classical Ayurvedic formulation."}</p>
+            <p>{product.ingredients || t.product.notAvailable}</p>
           )}
           {activeTab === "benefits" && (
             <ul className="space-y-2.5">
@@ -311,22 +360,18 @@ export function ProductDetailClient({
                   </li>
                 ))
               ) : (
-                <li>Classical Ayurvedic wellness formulation.</li>
+                <li>{t.product.notAvailable}</li>
               )}
             </ul>
           )}
           {activeTab === "dosage" && (
-            <p>
-              {product.dosageUsage ||
-                "Use as directed by an Ayurvedic physician."}
-            </p>
+            <p>{product.dosageUsage || t.product.notAvailable}</p>
           )}
           {activeTab === "precautions" && (
             <div className="flex items-start gap-3 rounded-lg bg-[#FFFBF2] p-4 text-[#7C4A00]">
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#E08A00]" />
               <p>
-                {product.precautions ||
-                  "Consult a qualified Vaidya before use during pregnancy or ongoing medical treatment."}
+                {product.precautions || localizedStore.medicalDisclaimer}
               </p>
             </div>
           )}
@@ -337,8 +382,10 @@ export function ProductDetailClient({
       <div className="mt-6 flex items-start gap-3 rounded-lg border border-[#E3E6E0] bg-white p-4 text-xs leading-relaxed text-[#6B756F]">
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#C8963E]" />
         <p>
-          <strong className="text-[#1F2A24]">Medical Disclaimer:</strong>{" "}
-          {storeInfo.medicalDisclaimer}
+          <strong className="text-[#1F2A24]">
+            {t.common.medicalDisclaimerLabel}:
+          </strong>{" "}
+          {localizedStore.medicalDisclaimer}
         </p>
       </div>
 
@@ -346,7 +393,7 @@ export function ProductDetailClient({
       {relatedProducts.length > 0 && (
         <section className="mt-14">
           <h2 className="font-serif text-2xl font-bold text-[#1F2A24] sm:text-3xl">
-            Related Formulations
+            {t.product.relatedTitle}
           </h2>
           <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
             {relatedProducts.map((rel) => (

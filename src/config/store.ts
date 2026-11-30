@@ -14,8 +14,7 @@ export const storeConfig = {
   ),
   phone: process.env.NEXT_PUBLIC_STORE_PHONE || "+91 88885 68329",
   email: process.env.NEXT_PUBLIC_STORE_EMAIL || "care@vanavedaayurveda.in",
-  address:
-    "14 Herbal Market Road, Near Ayurveda Bhavan, Pune, Maharashtra 411004",
+  address: "Kamti BK, Solapur, 413253",
   hours: "Mon - Sat, 9:30 AM - 8:30 PM",
   ayushLicense: "AYUSH-MH/AYU/2024/00418",
   gstin: "27AABCV1234F1Z5",

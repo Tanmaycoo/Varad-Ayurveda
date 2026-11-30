@@ -4,13 +4,15 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, SlidersHorizontal, X } from "lucide-react";
 import { CONCERNS } from "@/data/categories";
-import {
-  DOSHA_LABELS,
-  filterAndSortProducts,
-  formatFormLabel,
-} from "@/lib/catalog";
+import { filterAndSortProducts } from "@/lib/catalog";
 import type { Category, Dosha, Product, StoreInfo } from "@/types/store";
 import { ProductCard } from "@/components/ProductCard";
+import { useLanguage } from "@/context/LanguageContext";
+import {
+  translateCategoryName,
+  translateDoshaLabel,
+  translateFormLabel,
+} from "@/lib/i18n";
 
 interface ShopCatalogProps {
   products: Product[];
@@ -40,6 +42,7 @@ export function ShopCatalog({
   heading,
   subheading,
 }: ShopCatalogProps) {
+  const { lang, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedConcern, setSelectedConcern] = useState(initialConcern);
@@ -145,7 +148,7 @@ export function ShopCatalog({
           htmlFor="catalog-filter-search"
           className="block text-xs font-semibold uppercase tracking-wider text-[#6B756F]"
         >
-          Search Name / Code
+          {t.shop.searchLabel}
         </label>
         <input
           id="catalog-filter-search"
@@ -155,7 +158,7 @@ export function ShopCatalog({
             setSearchQuery(e.target.value);
             setPage(1);
           }}
-          placeholder="English, Hindi, or Material Code..."
+          placeholder={t.shop.searchPlaceholder}
           className="mt-2 h-10 w-full rounded-lg border border-[#E3E6E0] bg-[#FAFAF7] px-3 text-sm text-[#1F2A24] focus:border-[#2F5D3A] focus:bg-white focus:outline-none"
         />
       </div>
@@ -163,7 +166,7 @@ export function ShopCatalog({
       {!lockCategory && (
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6B756F]">
-            Category ({categories.length})
+            {t.shop.categoryLabel} ({categories.length})
           </h3>
           <div className="mt-2.5 max-h-64 space-y-1 overflow-y-auto pr-1">
             <button
@@ -178,7 +181,7 @@ export function ShopCatalog({
                   : "text-[#1F2A24] hover:bg-[#FAFAF7]"
               }`}
             >
-              All Categories
+              {t.shop.allCategoriesCount(categories.length)}
             </button>
             {categories.map((cat) => (
               <button
@@ -194,7 +197,9 @@ export function ShopCatalog({
                     : "text-[#1F2A24] hover:bg-[#FAFAF7]"
                 }`}
               >
-                <span className="truncate">{cat.name}</span>
+                <span className="truncate">
+                  {translateCategoryName(cat.name, cat.slug, lang)}
+                </span>
                 {typeof cat.productCount === "number" && (
                   <span className="ml-1 opacity-75">({cat.productCount})</span>
                 )}
@@ -207,10 +212,14 @@ export function ShopCatalog({
       {hasConcerns && (
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6B756F]">
-            Wellness Concern
+            {lang === "mr" ? "आरोग्य गरज" : "Wellness Concern"}
           </h3>
           <select
-            aria-label="Filter by wellness concern"
+            aria-label={
+              lang === "mr"
+                ? "आरोग्य गरजेनुसार फिल्टर करा"
+                : "Filter by wellness concern"
+            }
             value={selectedConcern}
             onChange={(e) => {
               setSelectedConcern(e.target.value);
@@ -218,7 +227,7 @@ export function ShopCatalog({
             }}
             className="mt-2 h-10 w-full rounded-lg border border-[#E3E6E0] bg-white px-3 text-sm text-[#1F2A24] focus:border-[#2F5D3A] focus:outline-none"
           >
-            <option value="">All Concerns</option>
+            <option value="">{lang === "mr" ? "सर्व प्रकार" : "All Concerns"}</option>
             {CONCERNS.map((c) => (
               <option key={c.slug} value={c.slug}>
                 {c.name}
@@ -231,7 +240,7 @@ export function ShopCatalog({
       {hasDoshas && (
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6B756F]">
-            Dosha Balance
+            {t.shop.doshaLabel}
           </h3>
           <div className="mt-2.5 space-y-2">
             {ALL_DOSHAS.map((dosha) => (
@@ -247,7 +256,7 @@ export function ShopCatalog({
                   }
                   className="h-4 w-4 rounded border-[#E3E6E0] accent-[#2F5D3A]"
                 />
-                <span>{DOSHA_LABELS[dosha]}</span>
+                <span>{translateDoshaLabel(dosha, lang)}</span>
               </label>
             ))}
           </div>
@@ -257,7 +266,7 @@ export function ShopCatalog({
       {allForms.length > 0 && (
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6B756F]">
-            Dosage Form
+            {t.shop.dosageFormLabel}
           </h3>
           <div className="mt-2.5 max-h-48 space-y-2 overflow-y-auto pr-1">
             {allForms.map((form) => (
@@ -273,7 +282,7 @@ export function ShopCatalog({
                   }
                   className="h-4 w-4 rounded border-[#E3E6E0] accent-[#2F5D3A]"
                 />
-                <span>{formatFormLabel(form)}</span>
+                <span>{translateFormLabel(form, lang)}</span>
               </label>
             ))}
           </div>
@@ -283,7 +292,7 @@ export function ShopCatalog({
       {allBrands.length > 1 && (
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6B756F]">
-            Brand
+            {t.shop.brandLabel}
           </h3>
           <div className="mt-2.5 space-y-2">
             {allBrands.map((brand) => (
@@ -312,18 +321,21 @@ export function ShopCatalog({
           onClick={clearFilters}
           className="min-h-[44px] w-full rounded-lg border border-[#E3E6E0] bg-[#FAFAF7] px-3 py-2 text-sm font-medium text-[#1F2A24] transition hover:border-[#2F5D3A]"
         >
-          Clear All Filters
+          {t.shop.clearAllFilters}
         </button>
       )}
     </div>
   );
+
+  const rangeStart = filteredProducts.length === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1;
+  const rangeEnd = Math.min(safePage * PAGE_SIZE, filteredProducts.length);
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-8">
       <div className="border-b border-[#E3E6E0] pb-6">
         <nav aria-label="Breadcrumb" className="text-xs text-[#6B756F]">
           <Link href="/" className="hover:text-[#2F5D3A]">
-            Home
+            {t.common.home}
           </Link>
           <span className="mx-2">/</span>
           <span className="text-[#1F2A24]">{heading}</span>
@@ -340,7 +352,7 @@ export function ShopCatalog({
         <aside className="hidden w-64 shrink-0 lg:block">
           <div className="rounded-lg border border-[#E3E6E0] bg-white p-5">
             <h2 className="font-serif text-xl font-semibold text-[#1F2A24]">
-              Browse Filters
+              {t.shop.browseFilters}
             </h2>
             <div className="mt-5">{filterPanelContent}</div>
           </div>
@@ -355,20 +367,23 @@ export function ShopCatalog({
                 className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#E3E6E0] bg-[#FAFAF7] px-3.5 text-sm font-medium text-[#1F2A24] lg:hidden"
               >
                 <SlidersHorizontal className="h-4 w-4 text-[#2F5D3A]" />
-                <span>Filters</span>
+                <span>{t.shop.filtersBtn}</span>
               </button>
               <p className="text-sm text-[#6B756F]">
-                Showing{" "}
-                <span className="font-semibold text-[#1F2A24]">
-                  {filteredProducts.length}
-                </span>{" "}
-                {filteredProducts.length === 1 ? "product" : "products"}
+                {filteredProducts.length === 0
+                  ? t.shop.showingZero(products.length)
+                  : t.shop.showingRange(
+                      rangeStart,
+                      rangeEnd,
+                      filteredProducts.length,
+                      products.length
+                    )}
               </p>
             </div>
 
             <div className="flex items-center gap-2">
               <label htmlFor="sort-select" className="text-xs text-[#6B756F]">
-                Sort:
+                {t.shop.sortLabel}:
               </label>
               <select
                 id="sort-select"
@@ -379,12 +394,16 @@ export function ShopCatalog({
                 }}
                 className="h-10 rounded-lg border border-[#E3E6E0] bg-[#FAFAF7] px-3 text-sm text-[#1F2A24] focus:border-[#2F5D3A] focus:outline-none"
               >
-                <option value="featured">Featured / A-Z</option>
-                <option value="name_asc">Name (A-Z)</option>
+                <option value="featured">{t.shop.sortOptions.featured}</option>
+                <option value="name_asc">{t.shop.sortOptions.name_asc}</option>
                 {storeInfo.showMrp && (
                   <>
-                    <option value="mrp_asc">MRP: Low to High</option>
-                    <option value="mrp_desc">MRP: High to Low</option>
+                    <option value="mrp_asc">
+                      {t.shop.sortOptions.mrp_asc}
+                    </option>
+                    <option value="mrp_desc">
+                      {t.shop.sortOptions.mrp_desc}
+                    </option>
                   </>
                 )}
               </select>
@@ -394,17 +413,17 @@ export function ShopCatalog({
           {filteredProducts.length === 0 ? (
             <div className="rounded-lg border border-[#E3E6E0] bg-white p-12 text-center">
               <p className="font-serif text-2xl font-semibold text-[#1F2A24]">
-                No matching formulations found
+                {t.shop.noMatchTitle}
               </p>
               <p className="mt-2 text-sm text-[#6B756F]">
-                Try clearing a filter or searching with another English/Hindi name or Material Code.
+                {t.shop.noMatchDesc}
               </p>
               <button
                 type="button"
                 onClick={clearFilters}
                 className="mt-5 inline-flex min-h-[44px] items-center rounded-lg bg-[#2F5D3A] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#1F4129]"
               >
-                Reset Filters
+                {t.shop.clearAllFilters}
               </button>
             </div>
           ) : (
@@ -422,8 +441,7 @@ export function ShopCatalog({
               {totalPages > 1 && (
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#E3E6E0] bg-white px-4 py-3 text-sm">
                   <span className="text-xs text-[#6B756F]">
-                    Page <strong className="text-[#1F2A24]">{safePage}</strong> of{" "}
-                    <strong className="text-[#1F2A24]">{totalPages}</strong>
+                    {t.shop.pageOf(safePage, totalPages)}
                   </span>
                   <div className="flex items-center gap-2">
                     <button
@@ -436,7 +454,7 @@ export function ShopCatalog({
                       className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#E3E6E0] bg-[#FAFAF7] px-3 py-1.5 text-xs font-semibold text-[#1F2A24] disabled:opacity-40"
                     >
                       <ChevronLeft className="h-4 w-4" />
-                      <span>Previous</span>
+                      <span>{t.shop.previous}</span>
                     </button>
                     <button
                       type="button"
@@ -447,7 +465,7 @@ export function ShopCatalog({
                       }}
                       className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#E3E6E0] bg-[#FAFAF7] px-3 py-1.5 text-xs font-semibold text-[#1F2A24] disabled:opacity-40"
                     >
-                      <span>Next</span>
+                      <span>{t.shop.next}</span>
                       <ChevronRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -463,7 +481,7 @@ export function ShopCatalog({
           className="fixed inset-0 z-50 flex items-end bg-black/45 lg:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label="Product filters"
+          aria-label={t.shop.browseFilters}
           onClick={() => setMobileFiltersOpen(false)}
         >
           <div
@@ -472,12 +490,12 @@ export function ShopCatalog({
           >
             <div className="mb-4 flex items-center justify-between border-b border-[#E3E6E0] pb-3">
               <h2 className="font-serif text-xl font-semibold text-[#1F2A24]">
-                Filter Formulations
+                {t.shop.browseFilters}
               </h2>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
-                aria-label="Close filters"
+                aria-label={t.shop.closeFilters}
                 className="flex h-10 w-10 items-center justify-center rounded-full text-[#6B756F]"
               >
                 <X className="h-5 w-5" />
@@ -489,7 +507,9 @@ export function ShopCatalog({
               onClick={() => setMobileFiltersOpen(false)}
               className="mt-6 min-h-[44px] w-full rounded-lg bg-[#2F5D3A] px-4 py-2.5 text-sm font-semibold text-white"
             >
-              Show {filteredProducts.length} Results
+              {lang === "mr"
+                ? `${filteredProducts.length} उत्पादने पहा`
+                : `Show ${filteredProducts.length} Results`}
             </button>
           </div>
         </div>

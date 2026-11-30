@@ -3,9 +3,11 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Leaf, Menu, MessageCircle, Phone, Search, X } from "lucide-react";
+import { Globe, Leaf, Menu, MessageCircle, Phone, Search, X } from "lucide-react";
 import type { Category, StoreInfo } from "@/types/store";
 import { buildGeneralEnquiryUrl, formatINR } from "@/lib/whatsapp";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateCategoryName } from "@/lib/i18n";
 
 interface SuggestItem {
   id: string;
@@ -26,6 +28,7 @@ interface NavbarProps {
 
 export function Navbar({ storeInfo, categories }: NavbarProps) {
   const router = useRouter();
+  const { lang, setLang, t } = useLanguage();
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<SuggestItem[]>([]);
   const [searchFocused, setSearchFocused] = useState(false);
@@ -36,16 +39,16 @@ export function Navbar({ storeInfo, categories }: NavbarProps) {
   const navLinks = useMemo(() => {
     const topCats = categories.slice(0, 6).map((c) => ({
       href: `/category/${c.slug}`,
-      label: c.name,
+      label: translateCategoryName(c.name, c.slug, lang),
     }));
     return [
-      { href: "/", label: "Home" },
-      { href: "/shop", label: "All Products" },
+      { href: "/", label: t.common.home },
+      { href: "/shop", label: t.common.allProducts },
       ...topCats,
-      { href: "/about", label: "About" },
-      { href: "/contact", label: "Contact" },
+      { href: "/about", label: t.common.about },
+      { href: "/contact", label: t.common.contact },
     ];
-  }, [categories]);
+  }, [categories, lang, t]);
 
   useEffect(() => {
     const trimmed = query.trim();
@@ -88,7 +91,8 @@ export function Navbar({ storeInfo, categories }: NavbarProps) {
 
   const whatsappUrl = buildGeneralEnquiryUrl(
     storeInfo.whatsappNumber,
-    storeInfo.name
+    storeInfo.name,
+    lang
   );
 
   return (
@@ -105,18 +109,20 @@ export function Navbar({ storeInfo, categories }: NavbarProps) {
             className="hidden items-center gap-1.5 hover:text-[#C8963E] sm:inline-flex"
           >
             <Phone className="h-3.5 w-3.5" />
-            <span>Call Store: {storeInfo.phone}</span>
+            <span>
+              {t.common.callStore}: {storeInfo.phone}
+            </span>
           </a>
         </div>
       </div>
 
       {/* Main Header */}
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
             className="flex h-11 w-11 items-center justify-center rounded-lg text-[#1F2A24] hover:bg-[#FAFAF7] md:hidden"
           >
             {mobileMenuOpen ? (
@@ -135,7 +141,9 @@ export function Navbar({ storeInfo, categories }: NavbarProps) {
                 {storeInfo.name}
               </span>
               <span className="hidden text-[11px] tracking-wide text-[#6B756F] sm:block">
-                Classical Ayurvedic Dispensary
+                {lang === "mr"
+                  ? "पारंपरिक आयुर्वेदिक औषधालय"
+                  : "Classical Ayurvedic Dispensary"}
               </span>
             </div>
           </Link>
@@ -145,7 +153,7 @@ export function Navbar({ storeInfo, categories }: NavbarProps) {
         <div className="relative hidden max-w-md flex-1 md:block">
           <form onSubmit={handleSearchSubmit} role="search">
             <label htmlFor="desktop-search" className="sr-only">
-              Search products by English name, Hindi name, or code
+              {t.nav.searchPlaceholder}
             </label>
             <div className="relative">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B756F]" />
@@ -170,7 +178,7 @@ export function Navbar({ storeInfo, categories }: NavbarProps) {
                     180
                   );
                 }}
-                placeholder="Search English / Hindi name, code, category..."
+                placeholder={t.nav.searchPlaceholder}
                 className="h-11 w-full rounded-lg border border-[#E3E6E0] bg-[#FAFAF7] pl-10 pr-4 text-sm text-[#1F2A24] placeholder:text-[#6B756F] focus:border-[#2F5D3A] focus:bg-white focus:outline-none"
               />
             </div>
@@ -193,16 +201,20 @@ export function Navbar({ storeInfo, categories }: NavbarProps) {
                       />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium text-[#1F2A24]">
-                          {item.name}
+                          {lang === "mr" && item.hindiName
+                            ? `${item.hindiName} (${item.name})`
+                            : item.name}
                         </p>
                         <p className="truncate text-xs text-[#6B756F]">
-                          {item.hindiName ? `${item.hindiName} • ` : ""}
+                          {item.hindiName && lang !== "mr"
+                            ? `${item.hindiName} • `
+                            : ""}
                           {item.categoryName} • {item.sku}
                         </p>
                       </div>
                       {storeInfo.showMrp && item.mrp !== null && (
                         <span className="text-xs font-semibold text-[#2F5D3A]">
-                          MRP {formatINR(item.mrp)}
+                          {t.product.cardMrpLabel} {formatINR(item.mrp)}
                         </span>
                       )}
                     </Link>
@@ -214,7 +226,7 @@ export function Navbar({ storeInfo, categories }: NavbarProps) {
                 onClick={() => setSearchFocused(false)}
                 className="block border-t border-[#E3E6E0] bg-[#FAFAF7] px-3.5 py-2 text-center text-xs font-medium text-[#2F5D3A] hover:underline"
               >
-                View all results for &ldquo;{query.trim()}&rdquo;
+                {t.nav.viewAllResults}: &ldquo;{query.trim()}&rdquo;
               </Link>
             </div>
           )}
@@ -225,17 +237,50 @@ export function Navbar({ storeInfo, categories }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileSearchOpen((v) => !v)}
-            aria-label="Search formulations"
+            aria-label={t.nav.searchPlaceholder}
             className="flex h-11 w-11 items-center justify-center rounded-lg text-[#1F2A24] hover:bg-[#FAFAF7] md:hidden"
           >
             <Search className="h-5 w-5" />
           </button>
 
+          {/* Language Switcher */}
+          <div
+            role="group"
+            aria-label={t.common.langToggleAria}
+            className="inline-flex h-10 items-center rounded-lg border border-[#E3E6E0] bg-[#FAFAF7] p-0.5 text-xs font-semibold"
+          >
+            <Globe className="ml-1.5 mr-1 hidden h-3.5 w-3.5 text-[#6B756F] sm:block" />
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              aria-pressed={lang === "en"}
+              className={`rounded-md px-2 py-1.5 transition ${
+                lang === "en"
+                  ? "bg-[#2F5D3A] text-white"
+                  : "text-[#1F2A24] hover:text-[#2F5D3A]"
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("mr")}
+              aria-pressed={lang === "mr"}
+              className={`rounded-md px-2 py-1.5 transition ${
+                lang === "mr"
+                  ? "bg-[#2F5D3A] text-white"
+                  : "text-[#1F2A24] hover:text-[#2F5D3A]"
+              }`}
+            >
+              मराठी
+            </button>
+          </div>
+
           <Link
             href="/contact"
-            className="hidden min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#1F2A24] transition hover:bg-[#FAFAF7] sm:inline-flex"
+            className="hidden min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#1F2A24] transition hover:bg-[#FAFAF7] lg:inline-flex"
           >
-            Visit Store
+            {t.common.visitStore}
           </Link>
 
           <a
@@ -245,7 +290,7 @@ export function Navbar({ storeInfo, categories }: NavbarProps) {
             className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#2F5D3A] px-3.5 py-2 text-sm font-medium text-white transition hover:bg-[#1F4129]"
           >
             <MessageCircle className="h-4 w-4" />
-            <span className="hidden sm:inline">Enquire on WhatsApp</span>
+            <span className="hidden sm:inline">{t.common.enquireWhatsapp}</span>
             <span className="sm:hidden">WhatsApp</span>
           </a>
         </div>
@@ -259,14 +304,14 @@ export function Navbar({ storeInfo, categories }: NavbarProps) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search English / Hindi name or code..."
+              placeholder={t.nav.searchPlaceholder}
               className="h-11 flex-1 rounded-lg border border-[#E3E6E0] bg-[#FAFAF7] px-3.5 text-sm text-[#1F2A24] focus:border-[#2F5D3A] focus:outline-none"
             />
             <button
               type="submit"
               className="min-h-[44px] rounded-lg bg-[#2F5D3A] px-4 text-sm font-medium text-white"
             >
-              Go
+              {lang === "mr" ? "शोधा" : "Go"}
             </button>
           </form>
         </div>

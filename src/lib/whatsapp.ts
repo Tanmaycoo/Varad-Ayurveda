@@ -1,3 +1,5 @@
+import type { Lang } from "@/lib/i18n";
+
 export function normalizeWhatsappNumber(raw: string): string {
   const digits = raw.replace(/\D/g, "");
   if (digits.length === 10) {
@@ -15,9 +17,13 @@ export function formatINR(amount: number): string {
 
 export function buildGeneralEnquiryUrl(
   whatsappNumber: string,
-  storeName: string
+  storeName: string,
+  lang: Lang = "en"
 ): string {
-  const text = `Hello ${storeName}, I saw your Ayurvedic formulations showcase website and would like more details.`;
+  const text =
+    lang === "mr"
+      ? `नमस्कार ${storeName}, मी तुमची आयुर्वेदिक औषधांची वेबसाइट पाहिली आणि मला अधिक माहिती हवी आहे.`
+      : `Hello ${storeName}, I saw your Ayurvedic formulations showcase website and would like more details.`;
   return `https://wa.me/${normalizeWhatsappNumber(whatsappNumber)}?text=${encodeURIComponent(text)}`;
 }
 
@@ -27,15 +33,34 @@ export function buildProductEnquiryUrl(params: {
   productName: string;
   packSize?: string;
   sku?: string;
+  lang?: Lang;
 }): string {
-  const lines = [
-    `Hello *${params.storeName}*,`,
-    `I saw *${params.productName}* on your website and would like to enquire about it.`,
-  ];
+  const lang = params.lang || "en";
+  const lines =
+    lang === "mr"
+      ? [
+          `नमस्कार *${params.storeName}*,`,
+          `मी तुमच्या वेबसाइटवर *${params.productName}* पाहिले असून मला त्याबद्दल चौकशी करायची आहे.`,
+        ]
+      : [
+          `Hello *${params.storeName}*,`,
+          `I saw *${params.productName}* on your website and would like to enquire about it.`,
+        ];
   if (params.packSize) {
-    lines.push(`Pack Size: ${params.packSize}${params.sku ? ` (SKU: ${params.sku})` : ""}`);
+    const skuPart = params.sku
+      ? ` (${lang === "mr" ? "कोड" : "SKU"}: ${params.sku})`
+      : "";
+    lines.push(
+      lang === "mr"
+        ? `पॅक साईझ: ${params.packSize}${skuPart}`
+        : `Pack Size: ${params.packSize}${skuPart}`
+    );
   }
-  lines.push("Please share availability and store details. Thank you!");
+  lines.push(
+    lang === "mr"
+      ? "कृपया उपलब्धता आणि दुकानातील माहिती कळवा. धन्यवाद!"
+      : "Please share availability and store details. Thank you!"
+  );
 
   return `https://wa.me/${normalizeWhatsappNumber(params.whatsappNumber)}?text=${encodeURIComponent(lines.join("\n"))}`;
 }

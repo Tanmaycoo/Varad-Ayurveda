@@ -193,8 +193,7 @@ async function main() {
     ).replace(/\D/g, ""),
     phone: process.env.NEXT_PUBLIC_STORE_PHONE || "+91 88885 68329",
     email: process.env.NEXT_PUBLIC_STORE_EMAIL || "care@vanavedaayurveda.in",
-    address:
-      "14 Herbal Market Road, Near Ayurveda Bhavan, Pune, Maharashtra 411004",
+    address: "Kamti BK, Solapur, 413253",
     hours: "Mon - Sat, 9:30 AM - 8:30 PM",
     ayushLicense: "AYUSH-MH/AYU/2024/00418",
     gstin: "27AABCV1234F1Z5",
@@ -209,6 +208,19 @@ async function main() {
       value,
     })),
     skipDuplicates: true,
+  });
+
+  await prisma.storeSetting.updateMany({
+    where: {
+      key: "address",
+      value: {
+        in: [
+          "14 Herbal Market Road, Near Ayurveda Bhavan, Pune, Maharashtra 411004",
+          "Kamt BK,Solapur,413253",
+        ],
+      },
+    },
+    data: { value: "Kamti BK, Solapur, 413253" },
   });
 
   // 3. Seed 431-item CSV catalog only when database is empty (or when --force is passed)

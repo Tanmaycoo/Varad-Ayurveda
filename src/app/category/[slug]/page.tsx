@@ -6,6 +6,12 @@ import {
   getProducts,
   getStoreInfo,
 } from "@/lib/storefront-data";
+import { getServerLang } from "@/lib/i18n-server";
+import {
+  localizeStoreInfo,
+  translateCategoryName,
+  translateCategorySubtitle,
+} from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -14,17 +20,27 @@ interface CategoryPageProps {
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
-  const [{ slug }, storeInfo, categories, products] = await Promise.all([
+  const [{ slug }, rawStoreInfo, categories, products, lang] = await Promise.all([
     params,
     getStoreInfo(),
     getCategories(),
     getProducts(),
+    getServerLang(),
   ]);
 
   const category = categories.find((c) => c.slug === slug);
   if (!category) {
     notFound();
   }
+
+  const storeInfo = localizeStoreInfo(rawStoreInfo, lang);
+  const heading = translateCategoryName(category.name, category.slug, lang);
+  const subheading = translateCategorySubtitle(
+    category.subtitle,
+    category.slug,
+    category.name,
+    lang
+  );
 
   return (
     <ShopCatalog
@@ -33,8 +49,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       storeInfo={storeInfo}
       initialCategory={category.slug}
       lockCategory
-      heading={category.name}
-      subheading={category.subtitle}
+      heading={heading}
+      subheading={subheading}
     />
   );
 }

@@ -1,58 +1,72 @@
 import React from "react";
 import Link from "next/link";
+import { getServerLang } from "@/lib/i18n-server";
+import { getDictionary, localizeStoreInfo } from "@/lib/i18n";
 import { getStoreInfo } from "@/lib/storefront-data";
+import { buildGeneralEnquiryUrl } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 
 export default async function FaqPage() {
-  const storeInfo = await getStoreInfo();
-
-  const faqs = [
-    {
-      q: "Can I buy products directly on this website?",
-      a: `This website serves as an informational showcase for ${storeInfo.name}. You can explore full formulation details, ingredients, benefits, and reference MRP, then click Enquire on WhatsApp or visit our dispensary in person.`,
-    },
-    {
-      q: "How do I enquire about a specific formulation?",
-      a: "Open any product page, pick the pack size you are interested in, and click 'Enquire on WhatsApp'. It opens a chat with our dispensary desk pre-filled with that product's details.",
-    },
-    {
-      q: "What if a product says 'Rx Advised'?",
-      a: "Some classical formulations such as Yograj Guggulu should be taken under a qualified Vaidya's guidance. You can share your prescription directly on WhatsApp or bring it when visiting our store.",
-    },
-    {
-      q: "Are prices shown on the website final?",
-      a: "Displayed MRP figures are reference prices inclusive of applicable taxes. Our store team confirms exact pack availability when you enquire.",
-    },
-  ];
+  const [rawStoreInfo, lang] = await Promise.all([
+    getStoreInfo(),
+    getServerLang(),
+  ]);
+  const storeInfo = localizeStoreInfo(rawStoreInfo, lang);
+  const t = getDictionary(lang);
+  const whatsappUrl = buildGeneralEnquiryUrl(
+    storeInfo.whatsappNumber,
+    storeInfo.name,
+    lang
+  );
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-serif text-4xl font-bold text-[#1F2A24]">
-        Frequently Asked Questions
+      <p className="text-xs font-semibold uppercase tracking-wider text-[#2F5D3A]">
+        {t.faq.eyebrow}
+      </p>
+      <h1 className="mt-1 font-serif text-4xl font-bold text-[#1F2A24]">
+        {t.faq.title}
       </h1>
+      <p className="mt-2 text-sm text-[#6B756F]">{t.faq.subtitle}</p>
       <div className="mt-8 space-y-4">
-        {faqs.map((item) => (
+        {t.faq.items.map((item) => (
           <div
-            key={item.q}
+            key={item.question}
             className="rounded-xl border border-[#E3E6E0] bg-white p-5"
           >
             <h2 className="font-serif text-xl font-semibold text-[#1F2A24]">
-              {item.q}
+              {item.question}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#6B756F]">
-              {item.a}
+              {item.answer}
             </p>
           </div>
         ))}
       </div>
-      <div className="mt-8">
-        <Link
-          href="/shop"
-          className="text-sm font-semibold text-[#2F5D3A] hover:underline"
-        >
-          ← Return to catalog
-        </Link>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E3E6E0] bg-white p-5">
+        <div>
+          <p className="font-semibold text-[#1F2A24]">
+            {t.faq.stillQuestionsTitle}
+          </p>
+          <p className="text-xs text-[#6B756F]">{t.faq.stillQuestionsDesc}</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[40px] items-center rounded-lg bg-[#2F5D3A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1F4129]"
+          >
+            {t.common.enquireWhatsapp}
+          </a>
+          <Link
+            href="/shop"
+            className="text-xs font-semibold text-[#2F5D3A] hover:underline"
+          >
+            {t.common.exploreCatalog} →
+          </Link>
+        </div>
       </div>
     </div>
   );
